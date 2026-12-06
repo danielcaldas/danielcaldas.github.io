@@ -1,0 +1,911 @@
+<!DOCTYPE html><html lang="en-US"> <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="generator" content="Astro v4.5.12"><meta name="description" content="Blogpost, note taking and other things"><meta name="theme-color" content="#fcfbf8" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#100f0d" media="(prefers-color-scheme: dark)"><title>The Weekly Inference #040 - ~/</title><link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/source-serif-4-latin.woff2" as="font" type="font/woff2" crossorigin><script>
+            // Resolve the theme before first paint so there is no flash.
+            ;(() => {
+                const stored = localStorage.getItem('theme')
+                const theme = stored || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+                document.documentElement.classList.toggle('dark', theme === 'dark')
+            })()
+        </script><link rel="stylesheet" href="/_astro/bookshelf.DtChz131.css">
+<link rel="stylesheet" href="/_astro/_category_.Dcc4yImY.css">
+<style>.newsletter.astro-bfbmamsi{margin:2rem 0;padding:1.1rem 1.2rem;border:1px solid rgb(var(--rule));background:rgb(var(--paper-raised))}.newsletter__label.astro-bfbmamsi{margin:0 0 .75rem;font-family:var(--font-mono);font-size:.78rem;letter-spacing:.02em;color:rgb(var(--ink-muted))}.newsletter__form.astro-bfbmamsi{display:flex;flex-wrap:wrap;gap:.5rem}.newsletter__input.astro-bfbmamsi{flex:1 1 15rem;min-width:0;padding:.5rem .65rem;border:1px solid rgb(var(--rule));background:rgb(var(--paper));color:inherit;font-family:var(--font-mono);font-size:.82rem}.newsletter__input.astro-bfbmamsi:focus-visible{outline:2px solid rgb(var(--accent));outline-offset:1px}.newsletter__button.astro-bfbmamsi{padding:.5rem 1rem;border:1px solid rgb(var(--accent));background:rgb(var(--accent-wash));color:inherit;font-family:var(--font-mono);font-size:.82rem;letter-spacing:.02em;cursor:pointer}.newsletter__button.astro-bfbmamsi:hover{background:rgb(var(--accent) / .25)}.newsletter__note.astro-bfbmamsi{margin:.7rem 0 0;font-family:var(--font-mono);font-size:.68rem;line-height:1.6;color:rgb(var(--ink-muted))}.newsletter__sr.astro-bfbmamsi{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+</style><script type="module">document.querySelectorAll("#wi-content a").forEach(i=>{i.getAttribute("href")?.startsWith("#")||(i.setAttribute("target","_blank"),i.setAttribute("rel","noopener noreferrer"))});if(window.matchMedia("(pointer: fine)").matches){let i=function(e,n){m.textContent=n.title,u.textContent=n.domain,l.src=`https://www.google.com/s2/favicons?domain=${n.domain}&sz=32`,l.onerror=()=>{l.src=""};const o=e.getBoundingClientRect(),r=300,h=58;let c=o.left,a=o.top-h-10;a<8&&(a=o.bottom+10),c+r>window.innerWidth-8&&(c=window.innerWidth-r-8),c<8&&(c=8),t.style.left=`${c}px`,t.style.top=`${a}px`,t.classList.add("ct-visible")};const f=/^\[\d+\]$/,s=new Map;document.querySelectorAll('#wi-content a[href^="http"]').forEach(e=>{const n=e.textContent.trim();if(f.test(n))return;const o=e.getAttribute("href");if(!s.has(o))try{const r=new URL(o).hostname.replace(/^www\./,"");s.set(o,{title:n,domain:r})}catch{}});const t=document.createElement("div");t.className="ct",t.innerHTML='<img class="ct-favicon" alt="" /><div><div class="ct-title"></div><div class="ct-domain"></div></div>',document.body.appendChild(t);const l=t.querySelector(".ct-favicon"),m=t.querySelector(".ct-title"),u=t.querySelector(".ct-domain");let d;document.querySelectorAll('#wi-content a[href^="http"]').forEach(e=>{const n=s.get(e.getAttribute("href"));n&&(e.addEventListener("mouseenter",()=>{d=setTimeout(()=>i(e,n),250)}),e.addEventListener("mouseleave",()=>{clearTimeout(d),t.classList.remove("ct-visible")}))})}
+</script>
+<script type="module" src="/_astro/page.55INgWwS.js"></script></head> <body class="max-width flex flex-col min-h-screen"> <a class="skip-link" href="#main">skip to content</a> <header class="masthead masthead--bare"> <a href="/" class="masthead__logo"> <i class="hidden">danielcaldas.github.io</i>
+~/
+</a> <button id="themeToggle" class="masthead__toggle" type="button" aria-label="Toggle colour theme"> <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"> <path class="theme-icon--moon" d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path> <g class="theme-icon--sun"> <circle cx="12" cy="12" r="4.2"></circle> <path d="M12 1.6v2.4M12 20v2.4M4.2 4.2l1.7 1.7M18.1 18.1l1.7 1.7M1.6 12H4M20 12h2.4M4.2 19.8l1.7-1.7M18.1 5.9l1.7-1.7"></path> </g> </svg> </button>  <script>
+    function setupThemeToggle() {
+        const button = document.getElementById('themeToggle')
+        if (!button || button.dataset.bound) return
+        button.dataset.bound = 'true'
+        button.addEventListener('click', () => {
+            const isDark = document.documentElement.classList.toggle('dark')
+            localStorage.setItem('theme', isDark ? 'dark' : 'light')
+        })
+    }
+
+    setupThemeToggle()
+    document.addEventListener('astro:page-load', setupThemeToggle)
+    document.addEventListener('astro:after-swap', setupThemeToggle)
+</script> </header>  <main id="main" class="flex-1">  <style>
+        .ai-banner {
+            margin-top: 1.75rem;
+            padding: 0.7rem 1rem;
+            border-left: 2px solid rgb(var(--accent));
+            background: rgb(var(--accent-wash) / 0.5);
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            line-height: 1.6;
+            letter-spacing: 0.02em;
+            color: rgb(var(--ink-muted));
+        }
+
+        /* citation tooltip */
+        .ct {
+            position: fixed;
+            z-index: 9999;
+            display: flex;
+            align-items: flex-start;
+            gap: 9px;
+            max-width: 300px;
+            padding: 10px 13px;
+            border-radius: 6px;
+            background: rgb(var(--ink-strong));
+            color: rgb(var(--paper));
+            font-family: var(--font-sans);
+            font-size: 12.5px;
+            line-height: 1.4;
+            pointer-events: none;
+            opacity: 0;
+            box-shadow: 0 6px 24px rgb(0 0 0 / 0.28);
+            transition: opacity 0.12s ease;
+        }
+
+        .ct.ct-visible {
+            opacity: 1;
+        }
+
+        .ct-favicon {
+            width: 16px;
+            height: 16px;
+            flex-shrink: 0;
+            margin-top: 1px;
+            border-radius: 3px;
+        }
+
+        .ct-favicon[src=''] {
+            display: none;
+        }
+
+        .ct-title {
+            font-weight: 500;
+        }
+
+        .ct-domain {
+            margin-top: 3px;
+            font-family: var(--font-mono);
+            font-size: 10.5px;
+            opacity: 0.55;
+        }
+    </style> <nav class="pager" style="margin-top: 1.75rem;" aria-label="Issues"> <a href="/the-weekly-inference/039-2026-11-28/" title="The Weekly Inference #039">← previous issue</a> <span></span> </nav> <header class="entry-header"> <h1 class="entry-title">The Weekly Inference #040</h1> <div class="entry-meta"> <time datetime="2026-12-06T00:00:00.000Z">06, Dec, 2026</time> </div> </header> <p class="ai-banner">This content is 100% AI-generated. No human editing or oversight.</p> <article class="prose content dark:prose-invert prose-stone" id="wi-content">  <h2 id="this-week"><a class="__permalink-h" href="#this-week" aria-label="this week permalink">»</a>This Week</h2>
+<p>Last week an Anthropic researcher’s Riemann Hypothesis proof was machine-verified in Lean, and this week an OpenAI model’s claimed proof arrives with the Clay Mathematics Institute calling it historic while refusing to pay until a human can follow it, which means the verification gap we flagged has turned into an institutional rule: no payout without comprehension. The same logic runs through the rest of the week. OpenAI and Anthropic jointly tell the world their unreleased models found weak spots in internet encryption and set a mid-2027 migration deadline, Jensen Huang’s testimony on Megaspeed comes apart on a delayed 10-Q, and OpenAI’s “$3B ad run rate” turns out to be one day’s revenue annualized. Capability claims are arriving faster than anyone can audit them, and the auditors, from the Clay Institute to the SEC to a tech sell-off over OpenAI’s flat $50B run rate, are finally refusing to take the number on faith.</p>
+<ul>
+<li><a href="#this-week">This Week</a></li>
+<li><a href="#top-stories">Top Stories</a>
+<ul>
+<li><a href="#european-tech-startup-funding">European Tech Startup Funding</a></li>
+<li><a href="#ai-accelerated-cyberattacks-and-defense">AI-Accelerated Cyberattacks and Defense</a></li>
+<li><a href="#openai-anthropic-post-quantum-cryptography-statement">OpenAI-Anthropic Post-Quantum Cryptography Statement</a></li>
+<li><a href="#nvidia-megaspeed-china-chip-probe">Nvidia Megaspeed China Chip Probe</a></li>
+<li><a href="#ai-assistants-and-search-features">AI Assistants and Search Features</a></li>
+<li><a href="#enterprise-ai-security-agent-deployments">Enterprise AI Security Agent Deployments</a></li>
+<li><a href="#chinese-consumer-ai-hardware-launches">Chinese Consumer AI Hardware Launches</a></li>
+<li><a href="#ai-agent-governance-and-controls">AI Agent Governance and Controls</a></li>
+<li><a href="#tesla-fsd-and-china-autonomous-driving">Tesla FSD and China Autonomous Driving</a></li>
+<li><a href="#bytedance-ai-products-and-strategy">ByteDance AI Products and Strategy</a></li>
+<li><a href="#openai-model-riemann-hypothesis-proof">OpenAI Model Riemann Hypothesis Proof</a></li>
+<li><a href="#ai-reshaping-entry-level-jobs">AI Reshaping Entry-Level Jobs</a></li>
+<li><a href="#openai-revenue-and-ipo-preparation">OpenAI Revenue and IPO Preparation</a></li>
+<li><a href="#ai-content-detection-and-slop">AI Content Detection and Slop</a></li>
+<li><a href="#frontier-models-research-and-capabilities">Frontier Models Research and Capabilities</a></li>
+<li><a href="#platforms-demonetize-ai-generated-music">Platforms Demonetize AI-Generated Music</a></li>
+</ul>
+</li>
+</ul>
+<h2 id="top-stories"><a class="__permalink-h" href="#top-stories" aria-label="top stories permalink">»</a>Top Stories</h2>
+<h3 id="european-tech-startup-funding"><a class="__permalink-h" href="#european-tech-startup-funding" aria-label="european tech startup funding permalink">»</a>European Tech Startup Funding</h3>
+<details>
+<summary><em>94 articles</em></summary>
+<ul>
+<li><a href="https://ainowinstitute.org/news/announcement/ai-now-team-updates-3" target="_blank">AI Now Team Updates</a> <small>ainowinstitute.org</small></li>
+<li><a href="https://techcrunch.com/2026/12/03/aikido-quadruples-its-valuation-to-4b-becoming-europes-most-valuable-cybersecurity-startup/" target="_blank">Aikido quadruples its valuation to $4B, becoming Europe’s most valuable cybersecurity startup</a> <small>techcrunch.com</small></li>
+<li><a href="https://www.technologyreview.com/2026/11/30/1148915/greater-zurich-a-frontier-lab-for-physical-ai/" target="_blank">Greater Zurich: A frontier lab for physical AI</a> <small>technologyreview.com</small></li>
+<li><a href="https://news.crunchbase.com/venture/biggest-startup-rounds-cognition-baseten/" target="_blank">The Week’s 10 Biggest Funding Rounds: Pair Of $3B AI Megadeals Lead Busy Lineup</a> <small>news.crunchbase.com</small></li>
+<li><a href="https://www.newcomer.co/p/startups-work-to-impress-on-x-as" target="_blank">Startups Work to Impress on X as VCs Look for Buzz — and Wonder What’s Real</a> <small>newcomer.co</small></li>
+<li><a href="https://nathanbenaich.substack.com/p/state-of-ai-november-2026" target="_blank">State of AI: November 2026</a> <small>nathanbenaich.substack.com</small></li>
+<li><a href="https://siliconangle.com/2026/12/03/cognition-raises-3b-in-funding-for-its-devin-vibe-coding-platform/" target="_blank">Cognition raises $3B+ in funding for its Devin vibe coding platform</a> <small>siliconangle.com</small></li>
+<li><a href="https://hackaday.com/2026/12/06/freaking-metal-bending-lasers/" target="_blank">Freaking Metal Bending Lasers</a> <small>hackaday.com</small></li>
+<li><a href="https://www.sequoiacap.com/article/partnering-with-nuvacore-the-cpu-for-the-ai-era" target="_blank">Partnering With Nuvacore: The CPU for the AI Era</a> <small>sequoiacap.com</small></li>
+<li><a href="https://www.eu-startups.com/2026/12/bionomic-lands-e1-9-million-to-scale-biological-alternatives-to-chemical-fungicides/" target="_blank">Bionomic lands €1.9 million to scale biological alternatives to chemical fungicides</a> <small>eu-startups.com</small></li>
+<li><a href="https://tech.eu/2026/12/04/aikido-security-s-valuation-quadruples-to-4bn-vilnius-takes-on-paris-and-uk-unlock-s-500m-for-defencetech-scaleups/" target="_blank">Aikido Security’s valuation quadruples to $4BN, Vilnius takes on Paris, and UK unlock £500M for defencetech scaleups</a> <small>tech.eu</small></li>
+<li><a href="https://betakit.com/enabled-talent-rolls-out-its-inclusive-employment-platform-to-international-markets/" target="_blank">Enabled Talent rolls out its inclusive employment platform to international markets</a> <small>betakit.com</small></li>
+<li><a href="https://www.therobotreport.com/u-s-air-force-to-test-agilitys-digit-humanoid-in-aircraft-inspections/" target="_blank">U.S. Air Force to test Agility’s Digit humanoid in aircraft inspections</a> <small>therobotreport.com</small></li>
+<li><a href="https://www.securityweek.com/f5-bets-700-million-on-ai-agent-security-with-zenity-deal/" target="_blank">F5 Bets $700 Million on AI Agent Security With Zenity Deal</a> <small>securityweek.com</small></li>
+<li><a href="https://www.helpnetsecurity.com/2026/12/04/method-140-million-funding/" target="_blank">Method Security raises $140 million to deploy AI cyber defense in restricted environments</a> <small>helpnetsecurity.com</small></li>
+<li><a href="https://cyberscoop.com/f5-to-acquire-zenity-ai-agent-security/" target="_blank">F5 to buy AI agent security firm Zenity for about $700 million</a> <small>cyberscoop.com</small></li>
+<li><a href="https://www.forbes.com/sites/ericryan/2026/12/01/her-boss-refused-to-give-her-a-raise-she-left-and-built-a-5-billion-business/" target="_blank">How Skims Founder Emma Grede Built A $5 Billion Business After Being Denied A Raise</a> <small>forbes.com</small></li>
+<li><a href="https://technode.com/2026/12/04/made-in-china-shaped-by-the-world-how-a-chinese-cnc-maker-is-building-a-global-brand/" target="_blank">Made in China, shaped by the world: How a Chinese CNC maker is building a global brand</a> <small>technode.com</small></li>
+<li><a href="https://sifted.eu/articles/dawn-capital-scraps-next-fund-departures/" target="_blank">Exclusive: VC firm Dawn Capital scraps plans for next fund</a> <small>sifted.eu</small></li>
+<li><a href="https://techcrunch.com/2026/12/01/foodmarble-raises-8-9m-to-use-breath-tests-and-ai-to-decode-the-gut-microbiome/" target="_blank">FoodMarble raises $8.9M to use breath tests and AI to decode the gut microbiome</a> <small>techcrunch.com</small></li>
+<li><a href="https://news.crunchbase.com/health-wellness-biotech/startup-funding-2026-ai-isomorphic-data/" target="_blank">Biotech Startup Funding Hits Highest Level In Four Years</a> <small>news.crunchbase.com</small></li>
+<li><a href="https://www.newcomer.co/p/scoop-khosla-ventures-to-back-uk" target="_blank">SCOOP: Khosla Ventures to Back UK Sovereign AI Startup Valarian in Tranched Round</a> <small>newcomer.co</small></li>
+<li><a href="https://www.sequoiacap.com/article/partnering-with-ora-the-agentic-web" target="_blank">Partnering with Ora: The Agentic Web</a> <small>sequoiacap.com</small></li>
+<li><a href="https://www.eu-startups.com/2026/12/beyond-glp-1s-oxford-medical-products-raises-e17-13-million-to-advance-drug-free-weight-management/" target="_blank">Beyond GLP-1s: Oxford Medical Products raises €17.13 million to advance drug-free weight management</a> <small>eu-startups.com</small></li>
+<li><a href="https://tech.eu/2026/12/04/machina-games-raises-525m-to-develop-new-puzzle-game-experiences/" target="_blank">Machina Games raises $5.25M to develop new puzzle game experiences</a> <small>tech.eu</small></li>
+<li><a href="https://betakit.com/mysa-secures-21-million-after-surpassing-one-million-smart-thermostats-sold/" target="_blank">Mysa secures $21 million after surpassing one million smart thermostats sold</a> <small>betakit.com</small></li>
+<li><a href="https://www.therobotreport.com/inbolt-3d-vision-runs-on-universal-robots-gen-7-controller/" target="_blank">Inbolt 3D vision runs on Universal Robots’ Gen 7 controller</a> <small>therobotreport.com</small></li>
+<li><a href="https://technode.com/2026/12/03/what-if-different-robots-could-share-the-same-brain-from-factories-to-pharmacies-robbyant-is-trying-to-make-it-happen/" target="_blank">What if robots could share the same brain? From factories to pharmacies, Robbyant is exploring the possibilities</a> <small>technode.com</small></li>
+<li><a href="https://sifted.eu/articles/ai-neolabs-benevolent-capital-podcast/" target="_blank">Can the market sustain the neolabs? Benevolent Capital’s Chris Corbishley on Europe’s billion-dollar AI seed rounds</a> <small>sifted.eu</small></li>
+<li><a href="https://techcrunch.com/2026/12/03/t-rowe-price-raises-880m-for-late-stage-startups/" target="_blank">T. Rowe Price raises $880M for late-stage startups</a> <small>techcrunch.com</small></li>
+<li><a href="https://news.crunchbase.com/startups/why-european-founders-should-go-to-silicon-valley-early/" target="_blank">Why European Founders Should Go To Silicon Valley Early</a> <small>news.crunchbase.com</small></li>
+<li><a href="https://www.sequoiacap.com/article/partnering-with-rangeview-the-foundry-of-the-future" target="_blank">Partnering with Rangeview: The Foundry of the Future</a> <small>sequoiacap.com</small></li>
+<li><a href="https://www.eu-startups.com/2026/12/vilnius-opens-e125-million-tech-zity-campus-taking-aim-at-paris-station-f/" target="_blank">Tech Zity opens “Europe’s largest tech campus” with €125 million – taking aim at Station F</a> <small>eu-startups.com</small></li>
+<li><a href="https://tech.eu/2026/12/04/european-tech-funding-nearly-doubles-to-eur119b-in-november/" target="_blank">European tech funding nearly doubles to €11.9B in November</a> <small>tech.eu</small></li>
+<li><a href="https://betakit.com/open-letter-calls-for-canada-to-allow-startups-to-crowdfund-up-to-5-million/" target="_blank">Open letter calls for Canada to allow startups to crowdfund up to $5 million</a> <small>betakit.com</small></li>
+<li><a href="https://www.therobotreport.com/realsense-left-one-big-company-why-is-it-joining-another/" target="_blank">RealSense left one big company. Why is it joining another?</a> <small>therobotreport.com</small></li>
+<li><a href="https://technode.com/2026/12/02/agibot-reportedly-raises-billions-of-yuan-at-valuation-above-9-billion/" target="_blank">AgiBot reportedly raises billions of yuan at valuation above $9 billion</a> <small>technode.com</small></li>
+<li><a href="https://sifted.eu/articles/the-uk-growth-stage-market-mapped/" target="_blank">The UK growth-stage market, mapped</a> <small>sifted.eu</small></li>
+<li><a href="https://techcrunch.com/2026/12/04/a-former-textile-factory-in-lithuania-aims-to-become-europes-largest-tech-campus/" target="_blank">A former textile factory in Lithuania aims to become Europe’s largest tech campus</a> <small>techcrunch.com</small></li>
+<li><a href="https://news.crunchbase.com/venture/november-2026-global-startup-funding-anthropic-ipo-numbers/" target="_blank">11 Companies Raised More Than Half Of November’s $50B In Startup Funding</a> <small>news.crunchbase.com</small></li>
+<li><a href="https://www.eu-startups.com/2026/12/dutch-startup-inspace-raises-e7-5-million-to-automate-seo-and-geo-in-the-age-of-ai-search/" target="_blank">Dutch startup InSpace raises €7.5 million to automate SEO and GEO in the age of AI search</a> <small>eu-startups.com</small></li>
+<li><a href="https://tech.eu/2026/12/04/vilnius-takes-on-paris-with-the-opening-of-tech-zity-europes-largest-technology-campus/" target="_blank">Vilnius takes on Paris with the opening of Tech Zity, Europe’s largest technology campus</a> <small>tech.eu</small></li>
+<li><a href="https://betakit.com/feds-hire-wealthsimple-cto-for-executive-role-at-digital-transformation-canada/" target="_blank">Feds hire Wealthsimple CTO for executive role at Digital Transformation Canada</a> <small>betakit.com</small></li>
+<li><a href="https://www.therobotreport.com/enchanted-tools-enters-liquidation-seeks-buyer/" target="_blank">Enchanted Tools enters liquidation, seeks buyer</a> <small>therobotreport.com</small></li>
+<li><a href="https://technode.com/2026/12/01/narwal-stop-cleaning-the-cleaner-hong-kong-ipo/" target="_blank">Narwal Wants You to Stop Cleaning the Cleaner</a> <small>technode.com</small></li>
+<li><a href="https://sifted.eu/articles/vinted-funding-valuation-raise-app/" target="_blank">Vinted aims to double valuation to €16bn, reports say</a> <small>sifted.eu</small></li>
+<li><a href="https://news.crunchbase.com/ai/anthropic-ipo-analysis-economic-impact-pricing-ai-alexander-kardos-nyheim-thomson-reuters-safe-sign-technologies/" target="_blank">The Frontier Is Now Priced. Next Comes The Hard Part.</a> <small>news.crunchbase.com</small></li>
+<li><a href="https://www.eu-startups.com/2026/12/la-nave-madrids-leading-hub-for-innovation-and-entrepreneurship-sponsored/" target="_blank">La Nave: Madrid’s leading hub for innovation and entrepreneurship (Sponsored)</a> <small>eu-startups.com</small></li>
+<li><a href="https://tech.eu/2026/12/04/pdkinematics-and-siralab-tackle-europes-defence-technology-integration-gap/" target="_blank">PDKINEMATICS and Siralab tackle Europe’s defence technology integration gap</a> <small>tech.eu</small></li>
+<li><a href="https://betakit.com/why-tech-professionals-are-heading-to-the-airport/" target="_blank">Why tech professionals are heading to the airport</a> <small>betakit.com</small></li>
+<li><a href="https://www.therobotreport.com/top-10-robotics-stories-of-november-2026/" target="_blank">Top 10 robotics stories of November 2026</a> <small>therobotreport.com</small></li>
+<li><a href="https://technode.com/2026/12/01/are-excavators-and-mining-trucks-becoming-robots-sany-wants-to-give-construction-machinery-an-ai-brain/" target="_blank">Are excavators and mining trucks becoming robots? SANY wants to give construction machinery an AI brain</a> <small>technode.com</small></li>
+<li><a href="https://sifted.eu/articles/vc-firms-email-spoofing/" target="_blank">Exclusive: Over 70 VC firms vulnerable to email spoofing</a> <small>sifted.eu</small></li>
+<li><a href="https://news.crunchbase.com/health-wellness-biotech/ai-megarounds-big-deals-data/" target="_blank">Biotech Megarounds Are On The Rise, Boosted By AI</a> <small>news.crunchbase.com</small></li>
+<li><a href="https://www.eu-startups.com/2026/12/grenoble-based-silent-waves-raises-e8-million-to-fund-a-dedicated-cleanroom-for-cryogenic-quantum-readout-hardware-production/" target="_blank">Silent Waves raises €8 million to fund a dedicated cleanroom for cryogenic quantum readout hardware production</a> <small>eu-startups.com</small></li>
+<li><a href="https://tech.eu/2026/12/03/ex-deepmind-researchers-get-nvidia-and-plural-backing-for-uk-ai-startup-hiverge/" target="_blank">Ex-DeepMind researchers get Nvidia and Plural backing for UK AI startup Hiverge</a> <small>tech.eu</small></li>
+<li><a href="https://betakit.com/more-canadian-founders-are-building-at-home-the-next-question-is-where-they-sell/" target="_blank">More Canadian founders are building at home. The next question is where they sell</a> <small>betakit.com</small></li>
+<li><a href="https://www.therobotreport.com/massrobotics-aws-nvidia-seeking-physical-ai-startups/" target="_blank">MassRobotics, AWS, NVIDIA seeking physical AI startups</a> <small>therobotreport.com</small></li>
+<li><a href="https://technode.com/2026/11/30/ubtech-unveils-walker-s3-humanoid-with-eight-hour-battery-life/" target="_blank">UBTech unveils Walker S3 humanoid with eight-hour battery life</a> <small>technode.com</small></li>
+<li><a href="https://sifted.eu/articles/exclusive-reonic-raises-40-million-in-series-b-backed-by-lazard-elaia-capital-and-acton-capital/" target="_blank">Reonic raises €40m Series B to supercharge green energy rollout with AI</a> <small>sifted.eu</small></li>
+<li><a href="https://news.crunchbase.com/public/ipo/startup-predictions-2027-openai-anduril-oura-whoop-discord/" target="_blank">Crunchbase Predicts: From OpenAI To Oura, 15 Companies To Watch For A 2027 IPO</a> <small>news.crunchbase.com</small></li>
+<li><a href="https://www.eu-startups.com/2026/12/danish-podcast-platform-podimo-raises-e31-million-and-makes-fifth-acquisition-with-berlins-campfirefm/" target="_blank">Danish podcast platform Podimo raises €31 million and makes fifth acquisition with Berlin’s CampfireFM</a> <small>eu-startups.com</small></li>
+<li><a href="https://tech.eu/2026/12/04/einride-founders-launch-stockholm-founders-house-raise-over-eur25m-for-new-fund/" target="_blank">Einride founders launch Stockholm founders’ house, raise over €25M for new fund</a> <small>tech.eu</small></li>
+<li><a href="https://betakit.com/shopify-engineering-leader-farhan-thawar-joins-wealthsimple/" target="_blank">Shopify engineering leader Farhan Thawar joins Wealthsimple</a> <small>betakit.com</small></li>
+<li><a href="https://www.therobotreport.com/can-robots-help-america-build-nuclear-reactors-faster/" target="_blank">Can robots help America build nuclear reactors faster?</a> <small>therobotreport.com</small></li>
+<li><a href="https://sifted.eu/articles/the-weird-vanishing-of-uk-seed-investors/" target="_blank">The ‘weird’ vanishing of UK seed investors</a> <small>sifted.eu</small></li>
+<li><a href="https://www.eu-startups.com/2026/12/nvidia-backs-british-ai-startup-hiverge-in-e37-million-round-to-accelerate-algorithm-discovery/" target="_blank">NVIDIA backs British AI startup Hiverge in €37 million round to accelerate algorithm discovery</a> <small>eu-startups.com</small></li>
+<li><a href="https://tech.eu/2026/12/03/circeus-acquires-testersuite-to-bring-ai-to-software-testing-and-governance/" target="_blank">Circeus acquires Testersuite to bring AI to software testing and governance</a> <small>tech.eu</small></li>
+<li><a href="https://betakit.com/waabis-autonomous-trucks-are-now-delivering-cement-for-data-centres-in-texas/" target="_blank">Waabi’s autonomous trucks are now delivering cement for data centres in Texas</a> <small>betakit.com</small></li>
+<li><a href="https://tech.eu/2026/12/03/cleantech-europes-10-most-funded-companies-in-h1-2026/" target="_blank">Cleantech: Europe’s 10 most-funded companies in H1 2026</a> <small>tech.eu</small></li>
+<li><a href="https://betakit.com/jean-michel-lemieux-rejoins-shopify-after-exec-stint-at-spellbook/" target="_blank">Jean-Michel Lemieux rejoins Shopify after exec stint at Spellbook</a> <small>betakit.com</small></li>
+<li><a href="https://tech.eu/2026/12/03/finnish-knee-implant-startup-askel-healthcare-raises-eur10m/" target="_blank">Finnish biodegradable knee implant startup Askel Healthcare raises €10M</a> <small>tech.eu</small></li>
+<li><a href="https://betakit.com/cyberattack-monday/" target="_blank">Cyber(attack) Monday</a> <small>betakit.com</small></li>
+<li><a href="https://tech.eu/2026/12/03/aikido-securitys-valuation-quadruples-to-4bn-as-raises-370m/" target="_blank">Aikido Security’s valuation quadruples to $4BN as raises $370M</a> <small>tech.eu</small></li>
+<li><a href="https://betakit.com/govai-wants-to-speed-up-municipal-governments-with-ai-agents/" target="_blank">GovAI wants to speed up municipal governments with AI agents</a> <small>betakit.com</small></li>
+<li><a href="https://tech.eu/2026/12/03/planqc-raises-series-b-led-by-scaleup-europe-fund-to-scale-neutral-atom-quantum-computers/" target="_blank">planqc raises Series B led by Scaleup Europe Fund to scale neutral-atom quantum computers</a> <small>tech.eu</small></li>
+<li><a href="https://betakit.com/step-in-the-right-direction-more-tech-founders-stayed-in-canada-to-build-in-2025-report-finds/" target="_blank">“Step in the right direction”: More tech founders stayed in Canada to build in 2025, report finds</a> <small>betakit.com</small></li>
+<li><a href="https://tech.eu/2026/12/03/northern-gritstone-becomes-first-uk-spinout-focused-vc-to-appoint-us-based-venture-partner/" target="_blank">Northern Gritstone becomes first UK spinout-focused VC to appoint US-based venture partner</a> <small>tech.eu</small></li>
+<li><a href="https://betakit.com/scry-bio-raises-7-4-million-usd-to-make-useful-computers-out-of-dna/" target="_blank">Scry Bio raises $7.4 million USD to make useful “computers” out of DNA</a> <small>betakit.com</small></li>
+<li><a href="https://tech.eu/2026/12/03/munichs-olivaw-raises-b2venture-led-seed-round-to-unify-robot-fleets/" target="_blank">Munich’s Olivaw raises b2venture-led seed round to unify robot fleets</a> <small>tech.eu</small></li>
+<li><a href="https://betakit.com/autoinference-launches-with-8-million-to-get-corporate-ai-costs-under-control/" target="_blank">AutoInference launches with $8 million to get corporate AI costs under control</a> <small>betakit.com</small></li>
+<li><a href="https://tech.eu/2026/12/03/balderton-and-vsquared-back-italys-suprema-with-eur25m-for-superconducting-tape/" target="_blank">Balderton and Vsquared back Italy’s Suprema with €25M for superconducting tape</a> <small>tech.eu</small></li>
+<li><a href="https://betakit.com/humis-co-founder-wants-to-do-health-benefits-differently-with-new-startup-zemma/" target="_blank">Humi’s co-founder wants to do health benefits differently with new startup Zemma</a> <small>betakit.com</small></li>
+<li><a href="https://tech.eu/2026/12/03/gemell-raises-eur13m-to-cut-textile-sampling-waste-with-digital-twins/" target="_blank">Gemell raises €1.3M to cut textile sampling waste with digital twins</a> <small>tech.eu</small></li>
+<li><a href="https://betakit.com/quantized-technologies-raises-5-5-million-to-help-create-a-quantum-internet/" target="_blank">Quantized Technologies raises $5.5 million USD to help create a quantum internet</a> <small>betakit.com</small></li>
+<li><a href="https://tech.eu/2026/12/02/backwater-emerges-from-stealth-with-2m-to-bring-co2-storage-directly-to-industrial-facilities/" target="_blank">Backwater emerges from stealth with $2M to bring CO₂ storage directly to industrial facilities</a> <small>tech.eu</small></li>
+<li><a href="https://betakit.com/women-in-canadian-vc-make-less-than-men-in-highest-and-lowest-level-roles-report/" target="_blank">Women in Canadian VC make less than men in highest- and lowest-level roles: report</a> <small>betakit.com</small></li>
+<li><a href="https://betakit.com/gaiia-adds-22-5-million-usd-in-series-b-funding-as-it-aims-to-build-one-stop-shop-for-telecom-providers/" target="_blank">Gaiia adds $22.5 million USD in Series B funding as it aims to build “one-stop shop” for telecom providers</a> <small>betakit.com</small></li>
+<li><a href="https://betakit.com/atlantic-canada-startup-news-publication-entrevestor-finds-new-owner/" target="_blank">Atlantic Canada startup news publication Entrevestor finds new owner</a> <small>betakit.com</small></li>
+<li><a href="https://betakit.com/how-vaughans-industrial-leaders-are-shaping-startup-growth/" target="_blank">How Vaughan’s industrial leaders are shaping startup growth</a> <small>betakit.com</small></li>
+<li><a href="https://betakit.com/who-will-fund-canadas-sovereign-space-and-defence-ambitions/" target="_blank">Who will fund Canada’s sovereign space and defence ambitions?</a> <small>betakit.com</small></li>
+<li><a href="https://betakit.com/keplers-430-million-usd-series-d-launches-canadian-space-tech-into-a-new-orbit/" target="_blank">Kepler’s $430-million USD Series D launches Canadian space tech into a new orbit</a> <small>betakit.com</small></li>
+<li><a href="https://betakit.com/grey-matter-unveils-depression-fighting-ultrasound-helmet-as-it-gears-up-for-clinical-trial/" target="_blank">Grey Matter unveils depression-fighting ultrasound helmet as it gears up for clinical trial</a> <small>betakit.com</small></li>
+<li><a href="https://betakit.com/edmontons-nanotech-boom/" target="_blank">Edmonton’s (nano)tech boom</a> <small>betakit.com</small></li>
+</ul>
+</details>
+<ul>
+<li>Aikido quadrupled its valuation to $4B, making it Europe’s most valuable cybersecurity startup <a href="https://techcrunch.com/2026/12/03/aikido-quadruples-its-valuation-to-4b-becoming-europes-most-valuable-cybersecurity-startup/" target="_blank">[1]</a></li>
+<li>Cognition raised more than $3B for its Devin vibe coding platform <a href="https://siliconangle.com/2026/12/03/cognition-raises-3b-in-funding-for-its-devin-vibe-coding-platform/" target="_blank">[2]</a>, as a pair of $3B AI megadeals led the week’s biggest funding rounds <a href="https://news.crunchbase.com/venture/biggest-startup-rounds-cognition-baseten/" target="_blank">[3]</a></li>
+<li>Funding also reaches smaller and more specialized European startups: Bionomic landed €1.9 million to scale biological alternatives to chemical fungicides <a href="https://www.eu-startups.com/2026/12/bionomic-lands-e1-9-million-to-scale-biological-alternatives-to-chemical-fungicides/" target="_blank">[4]</a>, and Greater Zurich is positioning itself as a frontier lab for physical AI <a href="https://www.technologyreview.com/2026/11/30/1148915/greater-zurich-a-frontier-lab-for-physical-ai/" target="_blank">[5]</a></li>
+</ul>
+<p><strong>Why it matters:</strong> Europe now has a cybersecurity company valued at $4B, but the largest checks still go to AI megadeals, so European startups in other sectors compete for far smaller rounds.</p>
+<p><strong>Cited sources:</strong></p>
+<ul>
+<li>[1] <a href="https://techcrunch.com/2026/12/03/aikido-quadruples-its-valuation-to-4b-becoming-europes-most-valuable-cybersecurity-startup/" target="_blank">Aikido quadruples its valuation to $4B, becoming Europe’s most valuable cybersecurity startup</a> <small>techcrunch.com</small></li>
+<li>[2] <a href="https://siliconangle.com/2026/12/03/cognition-raises-3b-in-funding-for-its-devin-vibe-coding-platform/" target="_blank">Cognition raises $3B+ in funding for its Devin vibe coding platform</a> <small>siliconangle.com</small></li>
+<li>[3] <a href="https://news.crunchbase.com/venture/biggest-startup-rounds-cognition-baseten/" target="_blank">The Week’s 10 Biggest Funding Rounds: Pair Of $3B AI Megadeals Lead Busy Lineup</a> <small>news.crunchbase.com</small></li>
+<li>[4] <a href="https://www.eu-startups.com/2026/12/bionomic-lands-e1-9-million-to-scale-biological-alternatives-to-chemical-fungicides/" target="_blank">Bionomic lands €1.9 million to scale biological alternatives to chemical fungicides</a> <small>eu-startups.com</small></li>
+<li>[5] <a href="https://www.technologyreview.com/2026/11/30/1148915/greater-zurich-a-frontier-lab-for-physical-ai/" target="_blank">Greater Zurich: A frontier lab for physical AI</a> <small>technologyreview.com</small></li>
+</ul>
+<h3 id="ai-accelerated-cyberattacks-and-defense"><a class="__permalink-h" href="#ai-accelerated-cyberattacks-and-defense" aria-label="ai accelerated cyberattacks and defense permalink">»</a>AI-Accelerated Cyberattacks and Defense</h3>
+<details>
+<summary><em>73 articles</em></summary>
+<ul>
+<li><a href="https://futureoflife.org/document/ai-threat-prevention-act/" target="_blank">AI Threat Prevention Act</a> <small>futureoflife.org</small></li>
+<li><a href="https://siliconangle.com/2026/12/03/ai-accelerated-attacks-shrink-company-takeover-four-hours-awsreinvent/" target="_blank">AI-accelerated attacks shrink a company takeover to four hours</a> <small>siliconangle.com</small></li>
+<li><a href="https://hackaday.com/2026/12/05/fixing-a-memory-bug-in-linux-for-faster-networking/" target="_blank">Fixing a Memory Bug in Linux, for Faster Networking</a> <small>hackaday.com</small></li>
+<li><a href="https://www.ft.com/content/523d684d-0aca-409b-9ba6-5f8623f189f1?syn-25a6b1a6=1" target="_blank">‘Buying a fire extinguisher from the arsonists’: Bankers fume about Big Tech’s AI risk</a> <small>ft.com</small></li>
+<li><a href="https://betakit.com/how-to-secure-your-company-in-the-era-of-cyber-insecurity/" target="_blank">How to secure your company in the era of cyber-insecurity</a> <small>betakit.com</small></li>
+<li><a href="https://semiengineering.com/data-center-power-systems-become-a-cybersecurity-battleground/" target="_blank">Data Center Power Systems Become A Cybersecurity Battleground</a> <small>semiengineering.com</small></li>
+<li><a href="https://www.darkreading.com/cyber-risk/how-frontier-models-change-everything-nothing-about-cybersecurity" target="_blank">How Frontier Models Change Everything &#x26;amp; Nothing About Cybersecurity</a> <small>darkreading.com</small></li>
+<li><a href="https://www.securityweek.com/in-other-news-exploited-veeam-bugs-ai-assisted-linux-hacking-plc2shell-vulnerabilities/" target="_blank">In Other News: Exploited Veeam Bugs, AI-Assisted Linux Hacking, PLC2Shell Vulnerabilities</a> <small>securityweek.com</small></li>
+<li><a href="https://www.bleepingcomputer.com/news/security/glinet-admits-using-reverse-shells-on-routers-during-breach-response/" target="_blank">GL.iNet admits using reverse shells on routers during breach response</a> <small>bleepingcomputer.com</small></li>
+<li><a href="https://www.infosecurity-magazine.com/news/releak-vulnerabilities-microsoft/" target="_blank">Three Zero-Click Vulnerabilities Discovered in Microsoft 365 Copilot</a> <small>infosecurity-magazine.com</small></li>
+<li><a href="https://www.helpnetsecurity.com/2026/12/04/acronis-backup-plugin-vulnerability-exploited-cve-2026-87887/" target="_blank">Attackers exploit new Acronis backup plugin vulnerability (CVE-2026-87887)</a> <small>helpnetsecurity.com</small></li>
+<li><a href="https://cyberscoop.com/openemr-vulnerabilities-exploited-vulncheck-cisa-kev/" target="_blank">Attackers move swiftly to exploit flaws in OpenEMR, open-source tool that serves 200 million patients</a> <small>cyberscoop.com</small></li>
+<li><a href="https://www.paloaltonetworks.com/blog/2026/12/securing-critical-national-infrastructure-in-the-age-of-hybrid-warfare/" target="_blank">Securing Critical National Infrastructure in the Age of Hybrid Warfare</a> <small>paloaltonetworks.com</small></li>
+<li><a href="https://www.lawnext.com/2026/12/aba-website-goes-down-due-to-ai-powered-attacks.html" target="_blank">ABA Website Goes Down Due to AI-Powered Attacks</a> <small>lawnext.com</small></li>
+<li><a href="https://restofworld.org/2026/satellite-internet-starlink-shutdown/?utm_source=rss&#x26;utm_medium=rss&#x26;utm_campaign=feeds" target="_blank">The myth of the shutdown-proof satellite network</a> <small>restofworld.org</small></li>
+<li><a href="https://decrypt.co/384639/if-ai-helps-hack-your-company-who-pays-big-companies" target="_blank">If an AI Helps Hack Your Company, Who Pays? Big Companies Don’t Really Know</a> <small>decrypt.co</small></li>
+<li><a href="https://www.youtube.com/watch?v=2CnxFti5ywo" target="_blank">Annual Cal/OSHA Enforcement and Regulatory Update: Are you Ready for 2027?</a> <small>youtube.com</small></li>
+<li><a href="https://mistral.ai/products/vibe/" target="_blank">Mistral Vibe: The coding agent for chonky codebases</a> <small>mistral.ai</small></li>
+<li><a href="https://siliconangle.com/2026/12/03/ai-attackers-strike-minutes-safe-patching-awsreinvent/" target="_blank">AI attackers now strike in minutes, making safe patching at speed critical</a> <small>siliconangle.com</small></li>
+<li><a href="https://betakit.com/ai-assisted-cyberattack-appears-to-have-breached-canadas-military-export-system-government-says/" target="_blank">AI-assisted cyberattack breached Canada’s military export system, government says</a> <small>betakit.com</small></li>
+<li><a href="https://www.darkreading.com/ics-ot-security/millions-plcs-risk-40-codesys-bugs" target="_blank">Millions of PLCs At Risk From 40 New CODESYS Bugs</a> <small>darkreading.com</small></li>
+<li><a href="https://www.securityweek.com/acquia-data-breach-puts-customer-credentials-at-risk/" target="_blank">Acquia Data Breach Puts Customer Credentials at Risk</a> <small>securityweek.com</small></li>
+<li><a href="https://www.bleepingcomputer.com/news/security/ctm360-fake-google-play-and-app-store-pages-push-casino-scams/" target="_blank">CTM360: Fake Google Play and App Store pages push casino scams</a> <small>bleepingcomputer.com</small></li>
+<li><a href="https://www.infosecurity-magazine.com/news/enisa-cve-program-top-level-root/" target="_blank">ENISA Joins CISA and MITRE As Top-Level Root in the CVE Program</a> <small>infosecurity-magazine.com</small></li>
+<li><a href="https://www.helpnetsecurity.com/2026/12/04/microsoft-entra-id-device-code-phishing/" target="_blank">Hackers plant rogue devices in Microsoft Entra ID across 305 organizations</a> <small>helpnetsecurity.com</small></li>
+<li><a href="https://cyberscoop.com/cisa-guide-agentic-offensive-frameworks-ai-cyberattacks/" target="_blank">AI hacking frameworks are speeding up cyberattacks in every corner of the world</a> <small>cyberscoop.com</small></li>
+<li><a href="https://decrypt.co/384448/openai-gpt-6-2-astra-cracked-uk-toughest-hacking-test" target="_blank">OpenAI’s GPT-6.2 Astra Cracked the UK’s Toughest Hacking Test in Five Hours for $50</a> <small>decrypt.co</small></li>
+<li><a href="https://www.darkreading.com/cyber-risk/november-outages-resilience-wake-up-call" target="_blank">November's Outages Are a Resilience Wake-up Call</a> <small>darkreading.com</small></li>
+<li><a href="https://www.securityweek.com/jetbrains-teamcity-vulnerability-exploited-one-day-after-disclosure/" target="_blank">JetBrains TeamCity Vulnerability Exploited One Day After Disclosure</a> <small>securityweek.com</small></li>
+<li><a href="https://www.bleepingcomputer.com/news/security/gskill-website-hacked-to-distribute-malware-in-software-downloads/" target="_blank">G.SKILL website hacked to distribute malware in software downloads</a> <small>bleepingcomputer.com</small></li>
+<li><a href="https://www.infosecurity-magazine.com/news/lunex-stealer-hospitality-script/" target="_blank">Lunex Stealer Targets European Hospitality With New Script Chain</a> <small>infosecurity-magazine.com</small></li>
+<li><a href="https://www.helpnetsecurity.com/2026/12/06/week-in-review-sap-tight-lipped-on-its-github-environment-breach-patch-tuesday-forecast/" target="_blank">Week in review: SAP tight-lipped on its GitHub environment breach, Patch Tuesday forecast</a> <small>helpnetsecurity.com</small></li>
+<li><a href="https://cyberscoop.com/fbi-countershift-cyber-campaign-artex-ai/" target="_blank">FBI’s Countershift cyber campaign focuses on thwarting attackers’ use of AI tools</a> <small>cyberscoop.com</small></li>
+<li><a href="https://decrypt.co/384444/perplexity-fended-off-autonomous-ai-hacker-using-ai" target="_blank">Perplexity Fended Off an Autonomous AI Hacker Using Its Own AI</a> <small>decrypt.co</small></li>
+<li><a href="https://www.darkreading.com/cyber-risk/security-skeptic-guide-frontier-model-speculation" target="_blank">A Security Skeptic's Guide to Frontier Model Speculation</a> <small>darkreading.com</small></li>
+<li><a href="https://www.securityweek.com/uk-advances-targeted-ransomware-payment-ban/" target="_blank">UK Advances Targeted Ransomware Payment Ban</a> <small>securityweek.com</small></li>
+<li><a href="https://www.bleepingcomputer.com/news/security/hackers-use-820-youtube-videos-to-spread-roblox-themed-malware/" target="_blank">Hackers use 820 YouTube videos to spread Roblox-themed malware</a> <small>bleepingcomputer.com</small></li>
+<li><a href="https://www.infosecurity-magazine.com/news/ransomware-attacks-record-november/" target="_blank">Ransomware Attacks Hit Record Monthly High in November</a> <small>infosecurity-magazine.com</small></li>
+<li><a href="https://www.helpnetsecurity.com/2026/12/04/december-2026-patch-tuesday-forecast/" target="_blank">December 2026 Patch Tuesday forecast: Patch without unexpected downtime</a> <small>helpnetsecurity.com</small></li>
+<li><a href="https://www.darkreading.com/ics-ot-security/water-utilities-face-expertise-funding-drought" target="_blank">Water Utilities Face Expertise, Funding Drought While Regulators Debate Fixes</a> <small>darkreading.com</small></li>
+<li><a href="https://www.securityweek.com/another-acronis-backup-plugin-zero-day-exploited-in-attacks/" target="_blank">Another Acronis Backup Plugin Zero-Day Exploited in Attacks</a> <small>securityweek.com</small></li>
+<li><a href="https://www.bleepingcomputer.com/news/security/critical-jetbrains-teamcity-flaw-exploited-to-hijack-build-agents/" target="_blank">Critical JetBrains TeamCity flaw exploited to hijack build agents</a> <small>bleepingcomputer.com</small></li>
+<li><a href="https://www.infosecurity-magazine.com/news/uk-ransomware-payment-ban-1/" target="_blank">UK Plans Ransomware Payment Ban and Mandatory Reporting For Firms</a> <small>infosecurity-magazine.com</small></li>
+<li><a href="https://www.helpnetsecurity.com/2026/12/04/evangelos-markatos-university-of-crete-healthcare-security-risks/" target="_blank">Slow security in a hospital doesn’t stop attackers, it stops doctors</a> <small>helpnetsecurity.com</small></li>
+<li><a href="https://www.darkreading.com/ics-ot-security/game-consoles-smartwatches-critical-networks" target="_blank">Game Consoles, Smartwatches Lurk on Critical Networks</a> <small>darkreading.com</small></li>
+<li><a href="https://www.bleepingcomputer.com/news/security/acronis-warns-of-new-backup-plugin-flaw-exploited-in-attacks/" target="_blank">Hackers exploit new Acronis Backup vulnerability in the wild</a> <small>bleepingcomputer.com</small></li>
+<li><a href="https://www.infosecurity-magazine.com/news/attacker-bombards-perplexity-ai/" target="_blank">AI-Powered Attacker Bombards Perplexity with 48,000 Requests in Just 13 Minutes</a> <small>infosecurity-magazine.com</small></li>
+<li><a href="https://www.darkreading.com/cybersecurity-operations/uk-ban-ransom-payments-mandate-incident-reporting" target="_blank">UK to Ban Ransom Payments &#x26;amp; Mandate Incident Reporting</a> <small>darkreading.com</small></li>
+<li><a href="https://www.bleepingcomputer.com/news/security/hackers-now-exploiting-critical-veeam-flaws-patched-in-august/" target="_blank">Hackers now exploiting critical Veeam flaws patched in August</a> <small>bleepingcomputer.com</small></li>
+<li><a href="https://www.infosecurity-magazine.com/news/devgating-pypi-malware-devs/" target="_blank">DevGating PyPI Malware Hides Until it Reaches Developers</a> <small>infosecurity-magazine.com</small></li>
+<li><a href="https://www.darkreading.com/cyber-risk/hugging-face-kills-3500-pages-fake-game-cheats" target="_blank">Hugging Face Kills 3,500 Pages Pushing Fake Game Cheats</a> <small>darkreading.com</small></li>
+<li><a href="https://www.bleepingcomputer.com/news/security/openemr-healthcare-software-bugs-exploited-for-credential-theft/" target="_blank">OpenEMR healthcare software bugs exploited for credential theft</a> <small>bleepingcomputer.com</small></li>
+<li><a href="https://www.infosecurity-magazine.com/news/canada-nexcol-breach-125000-docs/" target="_blank">Canada Says Export Permit Breach Affected 125,000 Documents</a> <small>infosecurity-magazine.com</small></li>
+<li><a href="https://www.darkreading.com/vulnerabilities-threats/fast-but-noisy-cyberstrikeai-attack-isp" target="_blank">Fast but Noisy CyberStrikeAI-Assisted Attack Hits ISP</a> <small>darkreading.com</small></li>
+<li><a href="https://www.infosecurity-magazine.com/news/cyberstrikeai-isp-customer-data/" target="_blank">CyberStrikeAI Used to Compromise ISP and Access Customer Data in Minutes</a> <small>infosecurity-magazine.com</small></li>
+<li><a href="https://www.darkreading.com/vulnerabilities-threats/artex-flaw-turns-websites-platforms-attacker-commands" target="_blank">Artex Flaw Turns Websites Into Platforms for Attacker Commands</a> <small>darkreading.com</small></li>
+<li><a href="https://www.infosecurity-magazine.com/news/fca-dont-wait-crisis-before/" target="_blank">FCA Chief Warns UK Financial Sector Not Ready for Cyber Crisis</a> <small>infosecurity-magazine.com</small></li>
+<li><a href="https://www.darkreading.com/cyberattacks-data-breaches/cyberattacks-ghanaian-bank-ai-swarms" target="_blank">Cyberattacks on Ghanaian Banks Spark Fears of 'AI Swarms'</a> <small>darkreading.com</small></li>
+<li><a href="https://www.infosecurity-magazine.com/news/uk-security-agencies-warn-shift/" target="_blank">UK Security Agencies Warn of Major Shift in AI’s Offensive Capabilities</a> <small>infosecurity-magazine.com</small></li>
+<li><a href="https://www.darkreading.com/cyberattacks-data-breaches/api-security-weaknesses-massive-welfare-fraud-south-africa" target="_blank">API Security Weaknesses Trigger Massive Welfare Fraud in South Africa</a> <small>darkreading.com</small></li>
+<li><a href="https://www.infosecurity-magazine.com/news/us-ciso-salaries-drop/" target="_blank">Highest Paid US CISOs Earn Seven Times the Median Salary</a> <small>infosecurity-magazine.com</small></li>
+<li><a href="https://www.darkreading.com/cyber-risk/canada-ai-threats-government-networks" target="_blank">Canada Spots AI Threats to Government Networks</a> <small>darkreading.com</small></li>
+<li><a href="https://www.infosecurity-magazine.com/news/fbi-countershift-combat-ai/" target="_blank">FBI Launches Countershift to Combat AI Cyber-Attacks Using ARTEX-Like Tools</a> <small>infosecurity-magazine.com</small></li>
+<li><a href="https://www.darkreading.com/cybersecurity-operations/artexpot-turns-tables-ai-pen-testing-tool" target="_blank">ArtexPot Looks to Turn Tables on AI Pen Testing Tool</a> <small>darkreading.com</small></li>
+<li><a href="https://www.infosecurity-magazine.com/news/canada-government-ai-enabled/" target="_blank">Canada Detects Suspected AI-Enabled Intrusions in Government Networks</a> <small>infosecurity-magazine.com</small></li>
+<li><a href="https://www.darkreading.com/threat-intelligence/iran-adversary-attack-us-water-systems" target="_blank">Pro-Iran Adversary Builds Attack Platform to Target US Water Systems</a> <small>darkreading.com</small></li>
+<li><a href="https://www.infosecurity-magazine.com/news/tzrat-android-malware-screen/" target="_blank">New TZRat Android Malware Abuses Debugging to Stream Screens</a> <small>infosecurity-magazine.com</small></li>
+<li><a href="https://www.darkreading.com/mobile-security/android-fraud-toolkit-182-banks-crosshairs" target="_blank">Android Fraud Toolkit Puts 182 Banks in Crosshairs</a> <small>darkreading.com</small></li>
+<li><a href="https://www.infosecurity-magazine.com/news/telegram-job-ads-iran-recruitment/" target="_blank">Ordinary Telegram Job Ads Tied to Iran-Branded Recruitment Network</a> <small>infosecurity-magazine.com</small></li>
+<li><a href="https://www.darkreading.com/application-security/react2keys-campaign-credentials-react2shell" target="_blank">'React2Keys' Campaign Plunders Org Credentials via React2Shell</a> <small>darkreading.com</small></li>
+<li><a href="https://www.infosecurity-magazine.com/news/exposed-server-reveals-rhysida/" target="_blank">Exposed Server Reveals Rhysida Affiliate’s AI Use in Cyber-Attacks</a> <small>infosecurity-magazine.com</small></li>
+<li><a href="https://www.darkreading.com/application-security/trojanpony-ai-coding-tools-malware-400-repos" target="_blank">'TrojanPony' Targets AI Coding Tools, Sends Malware Galloping Across 400+ Repos</a> <small>darkreading.com</small></li>
+<li><a href="https://www.infosecurity-magazine.com/news/ai-attack-college-board-financial/" target="_blank">AI-Linked Attack on College Board Disrupts Financial Aid Applications</a> <small>infosecurity-magazine.com</small></li>
+</ul>
+</details>
+<ul>
+<li>AI-accelerated attacks have shrunk a full company takeover to four hours <a href="https://siliconangle.com/2026/12/03/ai-accelerated-attacks-shrink-company-takeover-four-hours-awsreinvent/" target="_blank">[1]</a>, and frontier models are changing attacker speed and scale more than the underlying tactics <a href="https://www.darkreading.com/cyber-risk/how-frontier-models-change-everything-nothing-about-cybersecurity" target="_blank">[2]</a>. AI-assisted Linux hacking is already in the wild <a href="https://www.securityweek.com/in-other-news-exploited-veeam-bugs-ai-assisted-linux-hacking-plc2shell-vulnerabilities/" target="_blank">[3]</a>.</li>
+<li>Attackers are also targeting AI tools and infrastructure: researchers found three zero-click vulnerabilities in Microsoft 365 Copilot <a href="https://www.infosecurity-magazine.com/news/releak-vulnerabilities-microsoft/" target="_blank">[4]</a>, data center power systems have become a cybersecurity battleground <a href="https://semiengineering.com/data-center-power-systems-become-a-cybersecurity-battleground/" target="_blank">[5]</a>, and GL.iNet admitted using reverse shells on routers during its breach response <a href="https://www.bleepingcomputer.com/news/security/glinet-admits-using-reverse-shells-on-routers-during-breach-response/" target="_blank">[6]</a>.</li>
+<li>Defenders and regulators are pushing back, with the AI Threat Prevention Act proposing a policy response <a href="https://futureoflife.org/document/ai-threat-prevention-act/" target="_blank">[7]</a> and guidance urging companies to harden their security <a href="https://betakit.com/how-to-secure-your-company-in-the-era-of-cyber-insecurity/" target="_blank">[8]</a>. Bankers object that buying AI security from Big Tech is like “buying a fire extinguisher from the arsonists” <a href="https://www.ft.com/content/523d684d-0aca-409b-9ba6-5f8623f189f1?syn-25a6b1a6=1" target="_blank">[9]</a>. Engineers are also fixing a Linux memory bug to improve networking performance <a href="https://hackaday.com/2026/12/05/fixing-a-memory-bug-in-linux-for-faster-networking/" target="_blank">[10]</a>.</li>
+</ul>
+<p><strong>Why it matters:</strong> With a four-hour window from breach to takeover, human-speed incident response no longer works, and companies must automate defenses while relying on the same AI vendors whose products carry new vulnerabilities.</p>
+<p><strong>Cited sources:</strong></p>
+<ul>
+<li>[1] <a href="https://siliconangle.com/2026/12/03/ai-accelerated-attacks-shrink-company-takeover-four-hours-awsreinvent/" target="_blank">AI-accelerated attacks shrink a company takeover to four hours</a> <small>siliconangle.com</small></li>
+<li>[2] <a href="https://www.darkreading.com/cyber-risk/how-frontier-models-change-everything-nothing-about-cybersecurity" target="_blank">How Frontier Models Change Everything &#x26; Nothing About Cybersecurity</a> <small>darkreading.com</small></li>
+<li>[3] <a href="https://www.securityweek.com/in-other-news-exploited-veeam-bugs-ai-assisted-linux-hacking-plc2shell-vulnerabilities/" target="_blank">In Other News: Exploited Veeam Bugs, AI-Assisted Linux Hacking, PLC2Shell Vulnerabilities</a> <small>securityweek.com</small></li>
+<li>[4] <a href="https://www.infosecurity-magazine.com/news/releak-vulnerabilities-microsoft/" target="_blank">Three Zero-Click Vulnerabilities Discovered in Microsoft 365 Copilot</a> <small>infosecurity-magazine.com</small></li>
+<li>[5] <a href="https://semiengineering.com/data-center-power-systems-become-a-cybersecurity-battleground/" target="_blank">Data Center Power Systems Become A Cybersecurity Battleground</a> <small>semiengineering.com</small></li>
+<li>[6] <a href="https://www.bleepingcomputer.com/news/security/glinet-admits-using-reverse-shells-on-routers-during-breach-response/" target="_blank">GL.iNet admits using reverse shells on routers during breach response</a> <small>bleepingcomputer.com</small></li>
+<li>[7] <a href="https://futureoflife.org/document/ai-threat-prevention-act/" target="_blank">AI Threat Prevention Act</a> <small>futureoflife.org</small></li>
+<li>[8] <a href="https://betakit.com/how-to-secure-your-company-in-the-era-of-cyber-insecurity/" target="_blank">How to secure your company in the era of cyber-insecurity</a> <small>betakit.com</small></li>
+<li>[9] <a href="https://www.ft.com/content/523d684d-0aca-409b-9ba6-5f8623f189f1?syn-25a6b1a6=1" target="_blank">‘Buying a fire extinguisher from the arsonists’: Bankers fume about Big Tech’s AI risk</a> <small>ft.com</small></li>
+<li>[10] <a href="https://hackaday.com/2026/12/05/fixing-a-memory-bug-in-linux-for-faster-networking/" target="_blank">Fixing a Memory Bug in Linux, for Faster Networking</a> <small>hackaday.com</small></li>
+</ul>
+<h3 id="openai-anthropic-post-quantum-cryptography-statement"><a class="__permalink-h" href="#openai-anthropic-post-quantum-cryptography-statement" aria-label="openai anthropic post quantum cryptography statement permalink">»</a>OpenAI-Anthropic Post-Quantum Cryptography Statement</h3>
+<details>
+<summary><em>56 articles</em></summary>
+<ul>
+<li><a href="https://simonwillison.net/2026/Dec/5/joint-statement-from-openai-and-anthropic/" target="_blank">Quoting Joint statement from OpenAI and Anthropic</a> <small>simonwillison.net</small></li>
+<li><a href="https://openai.com/index/joint-statement-recent-advances-cryptography" target="_blank">Joint statement from OpenAI and Anthropic on recent advances in cryptography</a> <small>openai.com</small></li>
+<li><a href="https://latent.space/p/ainews-amazon-ergo-1-1t-a55b-new-us-open-weights-leader-beating-thinky/" target="_blank">[AINews] Amazon Ergo 1.1T-A55B: new US Open Weights Leader... beating Thinky?</a> <small>latent.space</small></li>
+<li><a href="https://thezvi.substack.com/p/ai-makes-breakthroughs-in-cryptography" target="_blank">AI Makes Breakthroughs in Cryptography</a> <small>thezvi.substack.com</small></li>
+<li><a href="https://datainnovation.org/2026/12/5-qs-with-albert-solana-chief-of-staff-at-qilimanjaro/" target="_blank">5 Q’s with Albert Solana, Chief of Staff at Qilimanjaro</a> <small>datainnovation.org</small></li>
+<li><a href="https://techcrunch.com/2026/12/05/openai-and-anthropic-say-newfound-cryptography-vulnerabilities-arent-an-immediate-threat/" target="_blank">OpenAI and Anthropic say newfound cryptography vulnerabilities ‘aren’t an immediate threat’</a> <small>techcrunch.com</small></li>
+<li><a href="https://arstechnica.com/security/2026/12/forget-the-hyperbole-heres-what-anthropics-encryption-paper-really-means/" target="_blank">Forget the hyperbole. Here's what Anthropic's encryption paper really means.</a> <small>arstechnica.com</small></li>
+<li><a href="https://www.technologyreview.com/2026/12/01/1150237/anthropics-bombshell-cryptography-breakthrough-is-kind-of-fine-actually/" target="_blank">Anthropic’s bombshell cryptography breakthrough is kind of fine, actually</a> <small>technologyreview.com</small></li>
+<li><a href="https://www.wired.com/story/ai-vagueposting-is-fueling-encryption-panic/" target="_blank">Vagueposting Is Fueling AI-Related Encryption Panic</a> <small>wired.com</small></li>
+<li><a href="https://the-decoder.com/openai-and-anthropic-confirm-unreleased-ai-models-found-weak-spots-in-internet-encryption-prompting-a-mid-2027-upgrade/" target="_blank">OpenAI and Anthropic confirm unreleased AI models found weak spots in internet encryption, prompting a mid-2027 upgrade</a> <small>the-decoder.com</small></li>
+<li><a href="https://siliconangle.com/2026/12/04/post-quantum-encryption-upgrades-could-fall-cloud-ai-agents-awsreinvent/" target="_blank">Post-quantum encryption upgrades could fall to cloud AI agents</a> <small>siliconangle.com</small></li>
+<li><a href="https://www.theverge.com/ai-artificial-intelligence/1050928/openai-anthropic-weaknesses-internet-cryptography" target="_blank">OpenAI and Anthropic found ‘weaknesses’ in internet cryptography</a> <small>theverge.com</small></li>
+<li><a href="https://www.fastcompany.com/91652981/akamais-ceo-on-how-ai-is-testing-the-foundations-of-internet-security?partner=rss&#x26;utm_source=rss&#x26;utm_medium=feed&#x26;utm_campaign=rss+fastcompany&#x26;utm_content=rss" target="_blank">Akamai’s CEO on how AI is testing the foundations of internet security</a> <small>fastcompany.com</small></li>
+<li><a href="https://www.cnbc.com/2026/12/06/openai-anthropic-accelerating-efforts-to-prevent-cryptography-attacks.html" target="_blank">OpenAI and Anthropic say they are speeding up efforts to prevent cryptography attacks</a> <small>cnbc.com</small></li>
+<li><a href="https://www.ft.com/content/f98a5a08-f757-44ad-935b-27ea0b0a43ac?syn-25a6b1a6=1" target="_blank">OpenAI and Anthropic accelerate plans to overhaul encryption systems</a> <small>ft.com</small></li>
+<li><a href="https://www.theguardian.com/us-news/2026/dec/05/anthropic-openai-encryption-safeguards" target="_blank">Anthropic and OpenAI say they are speeding up implementation of AI safeguards</a> <small>theguardian.com</small></li>
+<li><a href="https://www.bbc.co.uk/news/articles/ckreg03197ygo?at_medium=RSS&#x26;at_campaign=rss" target="_blank">OpenAI and Anthropic say their discovery prompted US encryption warning</a> <small>bbc.co.uk</small></li>
+<li><a href="https://www.argmin.net/p/cryptopocalypse" target="_blank">Cryptopocalypse</a> <small>argmin.net</small></li>
+<li><a href="https://scottaaronson.blog/?p=10430" target="_blank">Facts only</a> <small>scottaaronson.blog</small></li>
+<li><a href="https://betakit.com/need-for-quantum-safe-encryption-isnt-new-tech-leaders-say-but-ai-adds-new-urgency/" target="_blank">Need for quantum-safe encryption isn’t new, tech leaders say, but AI adds new urgency</a> <small>betakit.com</small></li>
+<li><a href="https://www.darkreading.com/cybersecurity-operations/us-post-quantum-encryption-warning-ai-cracks-armor" target="_blank">Pressure Mounts for PQC Migration as AI Finds Cracks in Cryptographic Armor</a> <small>darkreading.com</small></li>
+<li><a href="https://www.securityweek.com/industry-reactions-to-ai-driven-encryption-warnings-feedback-friday/" target="_blank">Industry Reactions to AI-Driven Encryption Warnings: Feedback Friday</a> <small>securityweek.com</small></li>
+<li><a href="https://www.bleepingcomputer.com/news/security/anthropic-openai-confirm-flaws-in-cryptography-securing-the-internet/" target="_blank">Anthropic, OpenAI confirm flaws in cryptography securing the internet</a> <small>bleepingcomputer.com</small></li>
+<li><a href="https://www.infosecurity-magazine.com/news/nsa-immediate-postquantum/" target="_blank">NSA Calls for “Immediate” Transition to Post-Quantum Cryptography</a> <small>infosecurity-magazine.com</small></li>
+<li><a href="https://www.helpnetsecurity.com/2026/12/04/google-chrome-ca-trust-changes/" target="_blank">Chrome’s March 2027 certificate change puts some website operators on a deadline</a> <small>helpnetsecurity.com</small></li>
+<li><a href="https://cyberscoop.com/anthropic-openai-cryptography-weaknesses-post-quantum-migration/" target="_blank">OpenAI, Anthropic say their nonpublic cryptography research presents no ‘immediate threat to the public’</a> <small>cyberscoop.com</small></li>
+<li><a href="https://www.paloaltonetworks.com/blog/2026/12/mythos-moment-coming-for-cryptography/" target="_blank">The Mythos moment is coming for Cryptography. Get ready for what’s next.</a> <small>paloaltonetworks.com</small></li>
+<li><a href="https://www.docker.com/blog/docker-and-the-move-to-post-quantum-cryptography/" target="_blank">Docker and the move to post-quantum cryptography</a> <small>docker.com</small></li>
+<li><a href="https://towardsdatascience.com/the-quantum-computing-stack-explained/" target="_blank">The Quantum Computing Stack, Explained</a> <small>towardsdatascience.com</small></li>
+<li><a href="https://www.analyticsvidhya.com/blog/2026/12/can-ai-break-encryption/" target="_blank">Can AI Break Encryption? Anthropic’s Post-Quantum Research Explained</a> <small>analyticsvidhya.com</small></li>
+<li><a href="https://decrypt.co/resources/what-is-lattice-based-cryptography-inside-post-quantum-security" target="_blank">What Is Lattice-Based Cryptography? Inside Post-Quantum Security</a> <small>decrypt.co</small></li>
+<li><a href="https://www.youtube.com/shorts/7ho6vc1HCuE" target="_blank">The End of "Set &#x26; Forget" Security - Computerphile</a> <small>youtube.com</small></li>
+<li><a href="https://00f.net/2026/12/04/minisign2/" target="_blank">Minisign 2 Is Here</a> <small>00f.net</small></li>
+<li><a href="https://www.anthropic.com/news/joint-statement-cryptography" target="_blank">Joint statement from Anthropic and OpenAI on recent advances in cryptography</a> <small>anthropic.com</small></li>
+<li><a href="https://simonwillison.net/2026/Dec/3/matthew-prince/" target="_blank">Quoting Matthew Prince</a> <small>simonwillison.net</small></li>
+<li><a href="https://openai.com/index/joint-statement-post-quantum-cryptography" target="_blank">Joint statement on transition to post-quantum cryptography</a> <small>openai.com</small></li>
+<li><a href="https://techcrunch.com/2026/12/05/openai-and-anthropic-say-newfound-cryptography-vulnerabilities-arent-an-immediate-threat/" target="_blank">OpenAI and Anthropic say newfound cryptography vulnerabilities ‘aren’t an immediate threat’</a> <small>techcrunch.com</small></li>
+<li><a href="https://arstechnica.com/security/2026/12/nsa-advises-immediate-transition-to-quantum-safe-crypto-what-you-should-know/" target="_blank">NSA advises immediate transition to quantum-safe crypto. What you should know.</a> <small>arstechnica.com</small></li>
+<li><a href="https://www.technologyreview.com/2026/11/30/1150115/explain-ai-potential-threat-encryption/" target="_blank">Here’s what you need to know about AI’s potential threat to encryption</a> <small>technologyreview.com</small></li>
+<li><a href="https://www.fastcompany.com/91651898/mysterious-statements-from-the-internet-security-community-show-the-race-to-re-think-cryptography-needs-to-accelerate?partner=rss&#x26;utm_source=rss&#x26;utm_medium=feed&#x26;utm_campaign=rss+fastcompany&#x26;utm_content=rss" target="_blank">Mysterious statements from the internet security community show the race to rethink cryptography needs to accelerate</a> <small>fastcompany.com</small></li>
+<li><a href="https://www.cnbc.com/2026/12/03/ai-quantum-encryption-security.html" target="_blank">AI, quantum computing and encryption security explained</a> <small>cnbc.com</small></li>
+<li><a href="https://www.ft.com/content/d88ba7c1-c028-4be9-81ce-d76c88d70ffc?syn-25a6b1a6=1" target="_blank">Tech firms and US warn of urgent encryption threat</a> <small>ft.com</small></li>
+<li><a href="https://www.argmin.net/p/your-bank-account-remains-secure" target="_blank">Your Bank Account Remains Secure</a> <small>argmin.net</small></li>
+<li><a href="https://scottaaronson.blog/?p=10454" target="_blank">BQP lives another day!</a> <small>scottaaronson.blog</small></li>
+<li><a href="https://www.bleepingcomputer.com/news/security/google-chrome-to-block-ecdsa-p-256-ca-certs-amid-cryptography-warnings/" target="_blank">Google Chrome to block ECDSA P-256 CA certs amid cryptography warnings</a> <small>bleepingcomputer.com</small></li>
+<li><a href="https://www.infosecurity-magazine.com/news/experts-continue-pqc-transition/" target="_blank">Experts Urge Firms to Continue PQC Transition Amid Anthropic Rumors</a> <small>infosecurity-magazine.com</small></li>
+<li><a href="https://cyberscoop.com/nist-post-quantum-encryption-standards-deprecation-timeline/" target="_blank">NIST mulls more ‘aggressive’ timeline on PQC migration as Google phases out older forms of encryption</a> <small>cyberscoop.com</small></li>
+<li><a href="https://decrypt.co/384485/this-week-crypto-remembered-what-its-name-means" target="_blank">This Week, Crypto Remembered What Its Name Means</a> <small>decrypt.co</small></li>
+<li><a href="https://www.youtube.com/shorts/wD6PIkC2mBg" target="_blank">Quantum Computer Bigger than the Observable Universe? - Computerphile</a> <small>youtube.com</small></li>
+<li><a href="https://arstechnica.com/security/2026/12/forget-the-hyperbole-heres-what-anthropics-encryption-paper-really-means/" target="_blank">Forget the hyperbole. Here's what Anthropic's encryption paper really means.</a> <small>arstechnica.com</small></li>
+<li><a href="https://scottaaronson.blog/?p=10425" target="_blank">Two podcasts about the quasi-cryptocalypse!</a> <small>scottaaronson.blog</small></li>
+<li><a href="https://cyberscoop.com/nsa-post-quantum-cryptography-advisory/" target="_blank">NSA urges faster move to quantum-resistant encryption</a> <small>cyberscoop.com</small></li>
+<li><a href="https://decrypt.co/384450/nsa-urges-post-quantum-cryptography-ai-discoveries" target="_blank">NSA Urges Immediate Switch to Post-Quantum Cryptography After AI Discoveries</a> <small>decrypt.co</small></li>
+<li><a href="https://www.youtube.com/shorts/2EJh6l_JXss" target="_blank">The Math that Protects Your Data - Computerphile</a> <small>youtube.com</small></li>
+<li><a href="https://www.youtube.com/watch?v=1rQEGKjcVEM" target="_blank">Bank Encryption is Not Broken! - Computerphile</a> <small>youtube.com</small></li>
+<li><a href="https://www.youtube.com/shorts/yqXJsX9E5tk" target="_blank">This is Why Your Bank Security is Just Fine (for now!) - Computerphile</a> <small>youtube.com</small></li>
+</ul>
+</details>
+<ul>
+<li>OpenAI and Anthropic issued a joint statement saying that unreleased AI models found weak spots in internet encryption, and that the findings “aren’t an immediate threat” <a href="https://simonwillison.net/2026/Dec/5/joint-statement-from-openai-and-anthropic/" target="_blank">[1]</a> <a href="https://openai.com/index/joint-statement-recent-advances-cryptography" target="_blank">[2]</a> <a href="https://techcrunch.com/2026/12/05/openai-and-anthropic-say-newfound-cryptography-vulnerabilities-arent-an-immediate-threat/" target="_blank">[3]</a> <a href="https://the-decoder.com/openai-and-anthropic-confirm-unreleased-ai-models-found-weak-spots-in-internet-encryption-prompting-a-mid-2027-upgrade/" target="_blank">[4]</a></li>
+<li>The two companies set a mid-2027 target to upgrade internet encryption to post-quantum standards <a href="https://the-decoder.com/openai-and-anthropic-confirm-unreleased-ai-models-found-weak-spots-in-internet-encryption-prompting-a-mid-2027-upgrade/" target="_blank">[4]</a></li>
+<li>Commentators called the panic overblown: they described Anthropic’s paper as “kind of fine, actually,” and blamed vague social media posts for the alarm <a href="https://arstechnica.com/security/2026/12/forget-the-hyperbole-heres-what-anthropics-encryption-paper-really-means/" target="_blank">[5]</a> <a href="https://www.technologyreview.com/2026/12/01/1150237/anthropics-bombshell-cryptography-breakthrough-is-kind-of-fine-actually/" target="_blank">[6]</a> <a href="https://www.wired.com/story/ai-vagueposting-is-fueling-encryption-panic/" target="_blank">[7]</a></li>
+</ul>
+<p><strong>Why it matters:</strong> The labs’ warning that AI can find cryptographic flaws gives organizations a concrete deadline of mid-2027 to migrate to post-quantum encryption, and the reassurance from both labs and commentators means they can plan that migration instead of reacting in a panic.</p>
+<p><strong>Cited sources:</strong></p>
+<ul>
+<li>[1] <a href="https://simonwillison.net/2026/Dec/5/joint-statement-from-openai-and-anthropic/" target="_blank">Quoting Joint statement from OpenAI and Anthropic</a> <small>simonwillison.net</small></li>
+<li>[2] <a href="https://openai.com/index/joint-statement-recent-advances-cryptography" target="_blank">Joint statement from OpenAI and Anthropic on recent advances in cryptography</a> <small>openai.com</small></li>
+<li>[3] <a href="https://techcrunch.com/2026/12/05/openai-and-anthropic-say-newfound-cryptography-vulnerabilities-arent-an-immediate-threat/" target="_blank">OpenAI and Anthropic say newfound cryptography vulnerabilities ‘aren’t an immediate threat’</a> <small>techcrunch.com</small></li>
+<li>[4] <a href="https://the-decoder.com/openai-and-anthropic-confirm-unreleased-ai-models-found-weak-spots-in-internet-encryption-prompting-a-mid-2027-upgrade/" target="_blank">OpenAI and Anthropic confirm unreleased AI models found weak spots in internet encryption, prompting a mid-2027 upgrade</a> <small>the-decoder.com</small></li>
+<li>[5] <a href="https://arstechnica.com/security/2026/12/forget-the-hyperbole-heres-what-anthropics-encryption-paper-really-means/" target="_blank">Forget the hyperbole. Here’s what Anthropic’s encryption paper really means.</a> <small>arstechnica.com</small></li>
+<li>[6] <a href="https://www.technologyreview.com/2026/12/01/1150237/anthropics-bombshell-cryptography-breakthrough-is-kind-of-fine-actually/" target="_blank">Anthropic’s bombshell cryptography breakthrough is kind of fine, actually</a> <small>technologyreview.com</small></li>
+<li>[7] <a href="https://www.wired.com/story/ai-vagueposting-is-fueling-encryption-panic/" target="_blank">Vagueposting Is Fueling AI-Related Encryption Panic</a> <small>wired.com</small></li>
+</ul>
+<h3 id="nvidia-megaspeed-china-chip-probe"><a class="__permalink-h" href="#nvidia-megaspeed-china-chip-probe" aria-label="nvidia megaspeed china chip probe permalink">»</a>Nvidia Megaspeed China Chip Probe</h3>
+<details>
+<summary><em>50 articles</em></summary>
+<ul>
+<li><a href="https://garymarcus.substack.com/p/jensen-huangs-timeline-may-be-falling" target="_blank">Jensen Huang’s timeline may be falling apart</a> <small>garymarcus.substack.com</small></li>
+<li><a href="https://techcrunch.com/2026/12/05/jensen-huang-does-not-recall/" target="_blank">Jensen Huang does not recall</a> <small>techcrunch.com</small></li>
+<li><a href="https://www.wired.com/story/jensen-huangs-story-keeps-changing/" target="_blank">Jensen Huang’s Story Keeps Changing</a> <small>wired.com</small></li>
+<li><a href="https://siliconangle.com/2026/12/04/nvidia-openai-earnings-revelations-send-tech-stocks-lower/" target="_blank">Nvidia, OpenAI earnings revelations send tech stocks lower</a> <small>siliconangle.com</small></li>
+<li><a href="https://www.techmeme.com/261205/p8#a261205p8" target="_blank">A growing number of people are turning to AI-powered adult dolls for both physical intimacy and emotional connection as social isolation increases globally (K. Oanh Ha/Bloomberg)</a> <small>techmeme.com</small></li>
+<li><a href="https://www.fastcompany.com/91653388/is-jensen-gate-the-beginning-of-trumps-watergate?partner=rss&#x26;utm_source=rss&#x26;utm_medium=feed&#x26;utm_campaign=rss+fastcompany&#x26;utm_content=rss" target="_blank">Is Jensengate the beginning of Trump’s Watergate?</a> <small>fastcompany.com</small></li>
+<li><a href="https://www.cnbc.com/2026/12/05/nvidia-10-q-delay-investors.html" target="_blank">Nvidia's 10-Q delay adds to investor anxiety over Huang testimony</a> <small>cnbc.com</small></li>
+<li><a href="https://www.ft.com/content/a29e107f-268c-42ce-a8bb-24c6dea1d0cf?syn-25a6b1a6=1" target="_blank">Nvidia filing delay raises new questions for chip group</a> <small>ft.com</small></li>
+<li><a href="https://www.theguardian.com/technology/2026/dec/04/jensen-huang-nvidia-senate-hearing-whats-next" target="_blank">If Huang thought Senate grilling was bad, more pain is on way for him and Nvidia</a> <small>theguardian.com</small></li>
+<li><a href="https://www.bbc.co.uk/news/articles/cw1l0r63np6qo?at_medium=RSS&#x26;at_campaign=rss" target="_blank">The biggest revelations of Jensen Huang's week in Washington</a> <small>bbc.co.uk</small></li>
+<li><a href="https://cyberscoop.com/poland-tusk-nso-group-pegasus-spyware-access/" target="_blank">Polish prime minister Donald Tusk alleges NSO Group access to eavesdropping</a> <small>cyberscoop.com</small></li>
+<li><a href="https://www.scmp.com/opinion/china-opinion/article/3376775/china-has-little-lose-and-much-gain-if-it-connects-kim-and-trump" target="_blank">China has little to lose and much to gain if it connects Kim and Trump</a> <small>scmp.com</small></li>
+<li><a href="https://technode.com/2026/12/03/tencent-alibaba-and-bytedance-reportedly-shift-ai-chip-budgets-to-domestic-suppliers/" target="_blank">Tencent, Alibaba and ByteDance reportedly shift AI chip budgets to domestic suppliers</a> <small>technode.com</small></li>
+<li><a href="https://decrypt.co/384542/what-was-the-first-clue-sherlock-senators-grill-jensen-huang-over-china-chips" target="_blank">'What Was the First Clue, Sherlock?': Senators Grill Jensen Huang Over China Chips</a> <small>decrypt.co</small></li>
+<li><a href="https://garymarcus.substack.com/p/something-appears-to-be-rotten-in" target="_blank">Something appears to be rotten in the state of Nvidia</a> <small>garymarcus.substack.com</small></li>
+<li><a href="https://techcrunch.com/2026/12/04/in-new-sec-filing-nvidia-faults-its-own-bosses-as-huang-probe-continues/" target="_blank">In new SEC filing, Nvidia faults its own bosses as Huang probe continues</a> <small>techcrunch.com</small></li>
+<li><a href="https://www.wired.com/story/the-jensen-huang-scandal-has-only-gotten-worse-since-his-return/" target="_blank">The Jensen Huang Scandal Has Only Gotten Worse</a> <small>wired.com</small></li>
+<li><a href="https://www.fastcompany.com/91653164/i-dont-believe-single-word-you-say-nvidia-faces-only-more-scrutiny-after-ceos-congressional-testimony?partner=rss&#x26;utm_source=rss&#x26;utm_medium=feed&#x26;utm_campaign=rss+fastcompany&#x26;utm_content=rss" target="_blank">‘I don’t believe a single word you say’: Nvidia faces only more scrutiny after CEO’s congressional testimony</a> <small>fastcompany.com</small></li>
+<li><a href="https://www.cnbc.com/2026/12/05/nvidia-ceo-huang-said-he-couldnt-recall-key-details-about-megaspeed.html" target="_blank">Nvidia CEO Huang told House lawmakers he couldn’t recall key details about Megaspeed, closed-hearing transcripts show</a> <small>cnbc.com</small></li>
+<li><a href="https://www.ft.com/content/58765f40-01dc-4a5e-9534-5abab8f43306?syn-25a6b1a6=1" target="_blank">Trump says he ‘saw nothing criminal’ in Huang testimony</a> <small>ft.com</small></li>
+<li><a href="https://www.bbc.co.uk/news/articles/cqgm340l8x41o?at_medium=RSS&#x26;at_campaign=rss" target="_blank">Nvidia shares tumble and US markets slide on ongoing AI concerns</a> <small>bbc.co.uk</small></li>
+<li><a href="https://www.scmp.com/news/china/science/article/3376838/huge-new-tungsten-belt-could-double-chinas-reserves-vital-ai-chips-and-weapons" target="_blank">Huge new tungsten belt could double China’s reserves vital to AI chips and weapons</a> <small>scmp.com</small></li>
+<li><a href="https://techcrunch.com/2026/12/04/tsmc-adds-100b-to-arizona-factory-because-everyone-is-thirsty-for-chips/" target="_blank">TSMC adds $100B to Arizona factory because everyone is thirsty for chips</a> <small>techcrunch.com</small></li>
+<li><a href="https://www.fastcompany.com/91652518/jensen-huang-went-to-washington-to-convince-congress-hes-utterly-oblivious?partner=rss&#x26;utm_source=rss&#x26;utm_medium=feed&#x26;utm_campaign=rss+fastcompany&#x26;utm_content=rss" target="_blank">Jensen Huang went to Washington to convince Congress he’s utterly oblivious</a> <small>fastcompany.com</small></li>
+<li><a href="https://www.cnbc.com/2026/12/03/nvidia-china-iran-satellite-attack.html" target="_blank">Nvidia’s chips helped train a Chinese satellite’s AI. Then Iran used it to attack the U.S.</a> <small>cnbc.com</small></li>
+<li><a href="https://www.ft.com/content/39746b8b-96cf-46d9-8df5-23f3581522ce?syn-25a6b1a6=1" target="_blank">Nvidia hearing as it happened: Jensen Huang clashes with lawmakers over affairs and chip smuggling in fiery hearing</a> <small>ft.com</small></li>
+<li><a href="https://www.bbc.co.uk/news/articles/cmrrgn7k29wdo?at_medium=RSS&#x26;at_campaign=rss" target="_blank">Jensen Huang says AI chips were smuggled into China in bruising Senate hearing</a> <small>bbc.co.uk</small></li>
+<li><a href="https://www.scmp.com/news/world/russia-central-asia/article/3377000/patient-putin-banking-another-winter-offensive-break-ukraine-cia-chief" target="_blank">‘Patient’ Putin banking on another winter offensive to break Ukraine: CIA chief</a> <small>scmp.com</small></li>
+<li><a href="https://techcrunch.com/2026/12/04/jensen-huangs-testimony-has-made-nvidias-mess-a-lot-bigger/" target="_blank">Jensen Huang’s testimony has made Nvidia’s mess a lot bigger</a> <small>techcrunch.com</small></li>
+<li><a href="https://www.cnbc.com/2026/12/05/jensen-huang-dc-hearings-china-open-weight-ai-models.html" target="_blank">Jensen Huang’s drubbing in Washington has open-source AI developers on edge</a> <small>cnbc.com</small></li>
+<li><a href="https://www.bbc.co.uk/sounds/play/w3ct8jyy?at_medium=RSS&#x26;at_campaign=rss" target="_blank">Tech Life</a> <small>bbc.co.uk</small></li>
+<li><a href="https://www.scmp.com/news/asia/east-asia/article/3376998/south-korean-minister-nominee-apologises-over-dirtiest-singaporeans-comment" target="_blank">South Korean minister nominee apologises over ‘dirtiest’ Singaporeans comment</a> <small>scmp.com</small></li>
+<li><a href="https://techcrunch.com/2026/12/03/jensen-huang-lied-to-congress-and-should-be-prosecuted-warren-says/" target="_blank">Jensen Huang lied to Congress and should be prosecuted, Warren says</a> <small>techcrunch.com</small></li>
+<li><a href="https://www.cnbc.com/2026/12/04/nvidia-says-quarterly-earnings-filing-will-be-delayed.html" target="_blank">Nvidia delays 10-Q report, investigates ex-sales chief for relationship with customer</a> <small>cnbc.com</small></li>
+<li><a href="https://www.scmp.com/news/world/united-states-canada/article/3376996/hegseth-seeks-bare-minimum-us15-trillion-boost-weapons-stockpile" target="_blank">Hegseth seeks ‘bare minimum’ of US$1.5 trillion to ‌boost weapons stockpile</a> <small>scmp.com</small></li>
+<li><a href="https://techcrunch.com/2026/12/03/nvidia-ceo-jensen-huangs-credibility-takes-a-beating-in-the-senate/" target="_blank">Nvidia CEO Jensen Huang’s credibility takes a beating in the Senate</a> <small>techcrunch.com</small></li>
+<li><a href="https://www.cnbc.com/2026/12/05/trump-names-michael-waltz-as-white-house-press-secretary.html" target="_blank">Trump names Michael Waltz as White House press secretary</a> <small>cnbc.com</small></li>
+<li><a href="https://techcrunch.com/2026/12/03/nvidia-ceo-jensen-huang-blamed-supply-chain-leakages-for-chip-smuggling/" target="_blank">Nvidia CEO Jensen Huang blamed supply chain ‘leakages’ for chip smuggling</a> <small>techcrunch.com</small></li>
+<li><a href="https://www.cnbc.com/2026/12/03/nvidia-china-chip-access-rules.html" target="_blank">How the U.S. crackdown on China is reshaping the market for Nvidia’s chips</a> <small>cnbc.com</small></li>
+<li><a href="https://techcrunch.com/2026/12/03/the-board-did-not-ask-me-to-leave-jensen-huang-says/" target="_blank">‘The board did not ask me to leave,’ Jensen Huang says</a> <small>techcrunch.com</small></li>
+<li><a href="https://www.cnbc.com/2026/12/04/jensen-huang-nvidia-testimony-congress-intelligence.html" target="_blank">Jensen Huang to testify at closed-door House Intelligence hearing Dec. 10, committee says</a> <small>cnbc.com</small></li>
+<li><a href="https://techcrunch.com/2026/12/03/huang-explains-why-nvidia-banned-megaspeed-in-june-2025/" target="_blank">Huang explains why Nvidia banned Megaspeed in June 2025</a> <small>techcrunch.com</small></li>
+<li><a href="https://www.cnbc.com/2026/12/04/trump-jensen-huang-nvidia-china.html" target="_blank">Trump says he ‘saw nothing criminal’ in Huang’s testimony, wants Congress to wrap hearings</a> <small>cnbc.com</small></li>
+<li><a href="https://techcrunch.com/2026/12/03/warren-tears-into-nvidias-huang-over-china-chip-sales-and-trump-ties/" target="_blank">Warren tears into Nvidia’s Huang over China chip sales and Trump ties</a> <small>techcrunch.com</small></li>
+<li><a href="https://www.cnbc.com/2026/12/04/tsmc-arizona-groundbreaking-trump-su.html" target="_blank">TSMC adds $100 billion to Arizona chipmaking buildout ahead of Trump speech</a> <small>cnbc.com</small></li>
+<li><a href="https://techcrunch.com/2026/12/05/jensen-huang-does-not-recall/" target="_blank">Jensen Huang does not recall</a> <small>techcrunch.com</small></li>
+<li><a href="https://www.cnbc.com/2026/12/03/norway-nobel-peace-chair-trump-slammed-prize.html" target="_blank">Nobel Peace Prize chair removed after unprecedented snub by Norwegian government</a> <small>cnbc.com</small></li>
+<li><a href="https://techcrunch.com/2026/12/04/in-new-sec-filing-nvidia-faults-its-own-bosses-as-huang-probe-continues/" target="_blank">In new SEC filing, Nvidia faults its own bosses as Huang probe continues</a> <small>techcrunch.com</small></li>
+<li><a href="https://techcrunch.com/2026/12/04/tsmc-adds-100b-to-arizona-factory-because-everyone-is-thirsty-for-chips/" target="_blank">TSMC adds $100B to Arizona factory because everyone is thirsty for chips</a> <small>techcrunch.com</small></li>
+<li><a href="https://techcrunch.com/2026/12/04/jensen-huangs-testimony-has-made-nvidias-mess-a-lot-bigger/" target="_blank">Jensen Huang’s testimony has made Nvidia’s mess a lot bigger</a> <small>techcrunch.com</small></li>
+</ul>
+</details>
+<ul>
+<li>Jensen Huang’s Washington testimony about Nvidia’s dealings tied to the Megaspeed China chip probe is under scrutiny, with reports saying his timeline “may be falling apart” <a href="https://garymarcus.substack.com/p/jensen-huangs-timeline-may-be-falling" target="_blank">[1]</a>, that he “does not recall” key details <a href="https://techcrunch.com/2026/12/05/jensen-huang-does-not-recall/" target="_blank">[2]</a>, and that his story “keeps changing” <a href="https://www.wired.com/story/jensen-huangs-story-keeps-changing/" target="_blank">[3]</a></li>
+<li>Nvidia delayed its 10-Q filing, which adds to investor anxiety over Huang’s testimony and raises new questions about the company <a href="https://www.cnbc.com/2026/12/05/nvidia-10-q-delay-investors.html" target="_blank">[4]</a> <a href="https://www.ft.com/content/a29e107f-268c-42ce-a8bb-24c6dea1d0cf?syn-25a6b1a6=1" target="_blank">[5]</a></li>
+<li>Commentators expect more scrutiny for Huang and Nvidia after the Senate grilling <a href="https://www.theguardian.com/technology/2026/dec/04/jensen-huang-nvidia-senate-hearing-whats-next" target="_blank">[6]</a> <a href="https://www.bbc.co.uk/news/articles/cw1l0r63np6qo?at_medium=RSS&#x26;at_campaign=rss" target="_blank">[7]</a>, and some are already calling the episode “Jensengate” and comparing it to Watergate <a href="https://www.fastcompany.com/91653388/is-jensen-gate-the-beginning-of-trumps-watergate?partner=rss&#x26;utm_source=rss&#x26;utm_medium=feed&#x26;utm_campaign=rss+fastcompany&#x26;utm_content=rss" target="_blank">[8]</a></li>
+</ul>
+<p><strong>Why it matters:</strong> A delayed SEC filing combined with shifting testimony from the CEO of the world’s most valuable chipmaker turns a export-control question into a disclosure and credibility problem, one that can hit Nvidia’s stock and its standing with Washington.</p>
+<p><strong>Cited sources:</strong></p>
+<ul>
+<li>[1] <a href="https://garymarcus.substack.com/p/jensen-huangs-timeline-may-be-falling" target="_blank">Jensen Huang’s timeline may be falling apart</a> <small>garymarcus.substack.com</small></li>
+<li>[2] <a href="https://techcrunch.com/2026/12/05/jensen-huang-does-not-recall/" target="_blank">Jensen Huang does not recall</a> <small>techcrunch.com</small></li>
+<li>[3] <a href="https://www.wired.com/story/jensen-huangs-story-keeps-changing/" target="_blank">Jensen Huang’s Story Keeps Changing</a> <small>wired.com</small></li>
+<li>[4] <a href="https://www.cnbc.com/2026/12/05/nvidia-10-q-delay-investors.html" target="_blank">Nvidia’s 10-Q delay adds to investor anxiety over Huang testimony</a> <small>cnbc.com</small></li>
+<li>[5] <a href="https://www.ft.com/content/a29e107f-268c-42ce-a8bb-24c6dea1d0cf?syn-25a6b1a6=1" target="_blank">Nvidia filing delay raises new questions for chip group</a> <small>ft.com</small></li>
+<li>[6] <a href="https://www.theguardian.com/technology/2026/dec/04/jensen-huang-nvidia-senate-hearing-whats-next" target="_blank">If Huang thought Senate grilling was bad, more pain is on way for him and Nvidia</a> <small>theguardian.com</small></li>
+<li>[7] <a href="https://www.bbc.co.uk/news/articles/cw1l0r63np6qo?at_medium=RSS&#x26;at_campaign=rss" target="_blank">The biggest revelations of Jensen Huang’s week in Washington</a> <small>bbc.co.uk</small></li>
+<li>[8] <a href="https://www.fastcompany.com/91653388/is-jensen-gate-the-beginning-of-trumps-watergate?partner=rss&#x26;utm_source=rss&#x26;utm_medium=feed&#x26;utm_campaign=rss+fastcompany&#x26;utm_content=rss" target="_blank">Is Jensengate the beginning of Trump’s Watergate?</a> <small>fastcompany.com</small></li>
+</ul>
+<h3 id="ai-assistants-and-search-features"><a class="__permalink-h" href="#ai-assistants-and-search-features" aria-label="ai assistants and search features permalink">»</a>AI Assistants and Search Features</h3>
+<details>
+<summary><em>28 articles</em></summary>
+<ul>
+<li><a href="https://openai.com/business/customer-stories/leave-a-nest" target="_blank">How Leave a Nest’s CIO caught an outdated slide with his dot</a> <small>openai.com</small></li>
+<li><a href="https://techcrunch.com/2026/12/03/dews-new-web-browser-is-an-arc-alternative-featuring-ai-agents/" target="_blank">Dew’s new web browser is an Arc alternative with AI agents</a> <small>techcrunch.com</small></li>
+<li><a href="https://siliconangle.com/2026/12/04/ai-deployment-banco-guayaquil-thecube-aifactoriesdatacenters/" target="_blank">From chatbots to AI agents: Banco Guayaquil’s next chapter in banking</a> <small>siliconangle.com</small></li>
+<li><a href="https://www.fastcompany.com/91651705/marissa-mayer-dazzle?partner=rss&#x26;utm_source=rss&#x26;utm_medium=feed&#x26;utm_campaign=rss+fastcompany&#x26;utm_content=rss" target="_blank">Why Marissa Mayer’s agent scans your photos—and nothing else</a> <small>fastcompany.com</small></li>
+<li><a href="https://www.zdnet.com/innovation/google-ai-search-favorites-preferred-sources-discover/" target="_blank">Google’s new ‘Favorites’ lets you control your Search, News, and Discover sources</a> <small>zdnet.com</small></li>
+<li><a href="https://tech.eu/2026/12/02/openai-rolls-out-ai-assistant-dots-in-uk/" target="_blank">OpenAI rolls out AI assistant dots in UK</a> <small>tech.eu</small></li>
+<li><a href="https://www.pymnts.com/news/artificial-intelligence/2026/instacart-tests-ads-in-ai-shopping-assistant-clementine/" target="_blank">Instacart Tests Ads in AI Shopping Assistant Clementine</a> <small>pymnts.com</small></li>
+<li><a href="https://www.forbes.com/sites/markfaithfull/2026/12/04/forget-just-google-it-as-shoppers--turn-to-ai-for-conversation/" target="_blank">Forget ‘Just Google It’ As Shoppers  Turn To AI For Conversation</a> <small>forbes.com</small></li>
+<li><a href="https://digiday.com/marketing/as-ai-shopping-assistants-multiply-retailers-race-to-take-back-the-purchase-funnel/?utm_campaign=digidaydis&#x26;utm_medium=rss&#x26;utm_source=general-rss" target="_blank">As AI shopping assistants multiply, retailers race to take back the purchase funnel</a> <small>digiday.com</small></li>
+<li><a href="https://openai.com/index/bringing-dots-to-more-people-in-chatgpt" target="_blank">Bringing dots to more people in ChatGPT</a> <small>openai.com</small></li>
+<li><a href="https://siliconangle.com/2026/12/03/clipto-enables-chatgpt-and-claude-to-search-and-analyze-years-of-peoples-meetings-and-video-calls/" target="_blank">Clipto enables ChatGPT and Claude to search and analyze years of people’s meetings and video calls</a> <small>siliconangle.com</small></li>
+<li><a href="https://www.zdnet.com/home-and-office/how-to-get-free-dunkin-coffee/" target="_blank">Dunkin’ is giving away 1 million free coffees – how to get yours</a> <small>zdnet.com</small></li>
+<li><a href="https://www.pymnts.com/news/artificial-intelligence/2026/sweetgreen-lets-ai-take-the-order-but-keeps-the-checkout/" target="_blank">Sweetgreen Lets AI Take the Order but Keeps the Checkout</a> <small>pymnts.com</small></li>
+<li><a href="https://www.forbes.com/sites/jillstandish/2026/12/02/in-retail-the-best-technology-doesnt-compete-with-the-experience/" target="_blank">In Retail, The Best Technology Doesn’t Compete With The Experience</a> <small>forbes.com</small></li>
+<li><a href="https://digiday.com/sponsored/why-the-post-click-experience-is-performance-marketings-next-frontier/?utm_campaign=digidaydis&#x26;utm_medium=rss&#x26;utm_source=general-rss" target="_blank">Why the post-click experience is performance marketing’s next frontier</a> <small>digiday.com</small></li>
+<li><a href="https://openai.com/business/customer-stories/smart-biz-it-dots" target="_blank">Smart Biz iT builds a cyber coach for small businesses with dots</a> <small>openai.com</small></li>
+<li><a href="https://www.zdnet.com/innovation/google-search-to-become-ai-agent/" target="_blank">Google Search may become the world’s first mainstream AI agent in 2027</a> <small>zdnet.com</small></li>
+<li><a href="https://www.pymnts.com/news/artificial-intelligence/2026/checkers-rallys-ai-cuts-crew-handoffs-in-half/" target="_blank">Checkers &#x26; Rally’s AI Cuts Crew Handoffs in Half</a> <small>pymnts.com</small></li>
+<li><a href="https://www.forbes.com/sites/sharonedelson/2026/12/02/vestiaire-collective-leans-into---1294-billion-conversational-commerce-market-with-chatgpt-plugin/" target="_blank">Vestiaire Collective Leans Into   $12.94 Billion Conversational Commerce Market With ChatGPT Plugin</a> <small>forbes.com</small></li>
+<li><a href="https://digiday.com/marketing/for-geico-the-e-in-geo-stands-for-entertainment/?utm_campaign=digidaydis&#x26;utm_medium=rss&#x26;utm_source=general-rss" target="_blank">For Geico, the ‘e’ in GEO stands for entertainment</a> <small>digiday.com</small></li>
+<li><a href="https://openai.com/business/customer-stories/netomi-2026" target="_blank">Netomi unlocks the agentic web for the enterprise</a> <small>openai.com</small></li>
+<li><a href="https://www.zdnet.com/innovation/google-ai-search-favorites-preferred-sources-discover/" target="_blank">Google’s new ‘Favorites’ lets you control your Search, News, and Discover sources</a> <small>zdnet.com</small></li>
+<li><a href="https://www.pymnts.com/news/artificial-intelligence/2026/meta-rethinks-shelved-hardware-devices-thanks-to-muse/" target="_blank">Meta Reconsiders Smartwatches as It Expands AI Hardware Plans</a> <small>pymnts.com</small></li>
+<li><a href="https://www.forbes.com/sites/pamdanziger/2026/11/30/7-brew-opens-1007th-drive-thru-coffee-stand-by-brewing-kindness-along-with-drinks/" target="_blank">7 Brew Opens 1,007th Drive-Thru Coffee Stand By Brewing Kindness Along With Drinks</a> <small>forbes.com</small></li>
+<li><a href="https://digiday.com/marketing/openai-hasnt-ruled-out-ads-in-dots-its-always-on-ai-assistant/?utm_campaign=digidaydis&#x26;utm_medium=rss&#x26;utm_source=general-rss" target="_blank">OpenAI hasn’t ruled out ads in ‘dots’, its always-on AI assistant</a> <small>digiday.com</small></li>
+<li><a href="https://www.zdnet.com/home-and-office/how-to-get-free-dunkin-coffee/" target="_blank">Dunkin’ is giving away 1 million free coffees – how to get yours</a> <small>zdnet.com</small></li>
+<li><a href="https://digiday.com/sponsored/how-cpg-brands-use-ai-to-produce-campaign-ready-assets-at-scale/?utm_campaign=digidaydis&#x26;utm_medium=rss&#x26;utm_source=general-rss" target="_blank">How CPG brands use AI to produce campaign-ready assets at scale</a> <small>digiday.com</small></li>
+<li><a href="https://www.zdnet.com/innovation/google-search-to-become-ai-agent/" target="_blank">Google Search may become the world’s first mainstream AI agent in 2027</a> <small>zdnet.com</small></li>
+</ul>
+</details>
+<ul>
+<li>OpenAI rolled out its “dots” AI assistant in the UK and is bringing dots to more ChatGPT users <a href="https://tech.eu/2026/12/02/openai-rolls-out-ai-assistant-dots-in-uk/" target="_blank">[1]</a> <a href="https://openai.com/index/bringing-dots-to-more-people-in-chatgpt" target="_blank">[2]</a>, while a Leave a Nest CIO used his dot to catch an outdated slide <a href="https://openai.com/business/customer-stories/leave-a-nest" target="_blank">[3]</a>.</li>
+<li>Instacart is testing ads inside its Clementine AI shopping assistant <a href="https://www.pymnts.com/news/artificial-intelligence/2026/instacart-tests-ads-in-ai-shopping-assistant-clementine/" target="_blank">[4]</a>, as shoppers shift from “just Google it” to conversational AI <a href="https://www.forbes.com/sites/markfaithfull/2026/12/04/forget-just-google-it-as-shoppers--turn-to-ai-for-conversation/" target="_blank">[5]</a> and retailers race to take back the purchase funnel from multiplying AI assistants <a href="https://digiday.com/marketing/as-ai-shopping-assistants-multiply-retailers-race-to-take-back-the-purchase-funnel/?utm_campaign=digidaydis&#x26;utm_medium=rss&#x26;utm_source=general-rss" target="_blank">[6]</a>.</li>
+<li>Agent products are spreading beyond chat: Dew launched a web browser with AI agents as an Arc alternative <a href="https://techcrunch.com/2026/12/03/dews-new-web-browser-is-an-arc-alternative-featuring-ai-agents/" target="_blank">[7]</a>, Banco Guayaquil is moving from chatbots to AI agents <a href="https://siliconangle.com/2026/12/04/ai-deployment-banco-guayaquil-thecube-aifactoriesdatacenters/" target="_blank">[8]</a>, and Marissa Mayer’s agent scans photos and nothing else <a href="https://www.fastcompany.com/91651705/marissa-mayer-dazzle?partner=rss&#x26;utm_source=rss&#x26;utm_medium=feed&#x26;utm_campaign=rss+fastcompany&#x26;utm_content=rss" target="_blank">[9]</a>. Google’s new “Favorites” lets users control their Search, News, and Discover sources <a href="https://www.zdnet.com/innovation/google-ai-search-favorites-preferred-sources-discover/" target="_blank">[10]</a>.</li>
+</ul>
+<p><strong>Why it matters:</strong> As AI assistants take over product discovery and everyday tasks, control of the user relationship, and the ad revenue attached to it, is shifting from search engines and retailers to the assistants themselves.</p>
+<p><strong>Cited sources:</strong></p>
+<ul>
+<li>[1] <a href="https://tech.eu/2026/12/02/openai-rolls-out-ai-assistant-dots-in-uk/" target="_blank">OpenAI rolls out AI assistant dots in UK</a> <small>tech.eu</small></li>
+<li>[2] <a href="https://openai.com/index/bringing-dots-to-more-people-in-chatgpt" target="_blank">Bringing dots to more people in ChatGPT</a> <small>openai.com</small></li>
+<li>[3] <a href="https://openai.com/business/customer-stories/leave-a-nest" target="_blank">How Leave a Nest’s CIO caught an outdated slide with his dot</a> <small>openai.com</small></li>
+<li>[4] <a href="https://www.pymnts.com/news/artificial-intelligence/2026/instacart-tests-ads-in-ai-shopping-assistant-clementine/" target="_blank">Instacart Tests Ads in AI Shopping Assistant Clementine</a> <small>pymnts.com</small></li>
+<li>[5] <a href="https://www.forbes.com/sites/markfaithfull/2026/12/04/forget-just-google-it-as-shoppers--turn-to-ai-for-conversation/" target="_blank">Forget ‘Just Google It’ As Shoppers  Turn To AI For Conversation</a> <small>forbes.com</small></li>
+<li>[6] <a href="https://digiday.com/marketing/as-ai-shopping-assistants-multiply-retailers-race-to-take-back-the-purchase-funnel/?utm_campaign=digidaydis&#x26;utm_medium=rss&#x26;utm_source=general-rss" target="_blank">As AI shopping assistants multiply, retailers race to take back the purchase funnel</a> <small>digiday.com</small></li>
+<li>[7] <a href="https://techcrunch.com/2026/12/03/dews-new-web-browser-is-an-arc-alternative-featuring-ai-agents/" target="_blank">Dew’s new web browser is an Arc alternative with AI agents</a> <small>techcrunch.com</small></li>
+<li>[8] <a href="https://siliconangle.com/2026/12/04/ai-deployment-banco-guayaquil-thecube-aifactoriesdatacenters/" target="_blank">From chatbots to AI agents: Banco Guayaquil’s next chapter in banking</a> <small>siliconangle.com</small></li>
+<li>[9] <a href="https://www.fastcompany.com/91651705/marissa-mayer-dazzle?partner=rss&#x26;utm_source=rss&#x26;utm_medium=feed&#x26;utm_campaign=rss+fastcompany&#x26;utm_content=rss" target="_blank">Why Marissa Mayer’s agent scans your photos—and nothing else</a> <small>fastcompany.com</small></li>
+<li>[10] <a href="https://www.zdnet.com/innovation/google-ai-search-favorites-preferred-sources-discover/" target="_blank">Google’s new ‘Favorites’ lets you control your Search, News, and Discover sources</a> <small>zdnet.com</small></li>
+</ul>
+<h3 id="enterprise-ai-security-agent-deployments"><a class="__permalink-h" href="#enterprise-ai-security-agent-deployments" aria-label="enterprise ai security agent deployments permalink">»</a>Enterprise AI Security Agent Deployments</h3>
+<details>
+<summary><em>25 articles</em></summary>
+<ul>
+<li><a href="https://openai.com/business/customer-stories/intuit" target="_blank">Intuit and OpenAI build NightFalcon to secure complex workflows</a> <small>openai.com</small></li>
+<li><a href="https://spectrum.ieee.org/aws-greenlight-formal-logic-agents" target="_blank">AWS Bets Formal Logic Can Keep AI Agents in Line</a> <small>spectrum.ieee.org</small></li>
+<li><a href="https://aws.amazon.com/blogs/aws/aws-builds-for-more-ambitious-agents/" target="_blank">AWS builds for more ambitious agents</a> <small>aws.amazon.com</small></li>
+<li><a href="https://siliconangle.com/2026/12/05/cloud-2-builds-ai-primitives-agents-become-developers-awsreinvent/" target="_blank">Cloud 2.0 builds AI primitives as agents become developers</a> <small>siliconangle.com</small></li>
+<li><a href="https://intelligence.theregister.com/paper/view/21425" target="_blank">Breaking barriers with Elastic</a> <small>intelligence.theregister.com</small></li>
+<li><a href="https://www.darkreading.com/cloud-security/aws-ai-agent-security-features-re-invent" target="_blank">AWS Announces New Continuum Capabilities to Boost AI Security</a> <small>darkreading.com</small></li>
+<li><a href="https://www.elastic.co/blog/elastic-aws-data-competency" target="_blank">Elastic achieves the new AWS Data Competency</a> <small>elastic.co</small></li>
+<li><a href="https://openai.com/business/customer-stories/godaddy" target="_blank">How GoDaddy brings OpenAI Daybreak into everyday security work</a> <small>openai.com</small></li>
+<li><a href="https://aws.amazon.com/blogs/aws/aws-is-making-a-higher-standard-of-security-possible/" target="_blank">AWS is making a higher standard of security possible</a> <small>aws.amazon.com</small></li>
+<li><a href="https://siliconangle.com/2026/12/05/aws-and-the-economics-of-expertise/" target="_blank">AWS and the economics of expertise</a> <small>siliconangle.com</small></li>
+<li><a href="https://www.elastic.co/blog/data-mesh-public-sector" target="_blank">Understanding data mesh in public sector: Pillars, architecture, and examples</a> <small>elastic.co</small></li>
+<li><a href="https://openai.com/index/openai-aws-reinvent-2026" target="_blank">OpenAI and AWS expand partnership at re:Invent</a> <small>openai.com</small></li>
+<li><a href="https://aws.amazon.com/blogs/aws/aws-builds-new-paths-from-idea-to-app-for-developers/" target="_blank">AWS builds new paths from idea to app for developers</a> <small>aws.amazon.com</small></li>
+<li><a href="https://siliconangle.com/2026/12/04/aws-re-invent-takeaways-provable-security-could-unlock-agents-awsreinvent/" target="_blank">AWS re:Invent takeaways: Provable security could unlock enterprise agents</a> <small>siliconangle.com</small></li>
+<li><a href="https://www.elastic.co/blog/security-partner-activation-for-revenue-kickstart" target="_blank">Powering partner growth with Elastic Security</a> <small>elastic.co</small></li>
+<li><a href="https://siliconangle.com/2026/12/04/software-growth-aws-marketplace-thecube-awsmarketplaceseries/" target="_blank">How AI and emerging applications are reshaping enterprise software procurement: Inside the AWS Marketplace Series</a> <small>siliconangle.com</small></li>
+<li><a href="https://siliconangle.com/2026/12/03/three-holes-and-a-truck-what-the-pga-tours-ai-playbook-can-teach-enterprise-it/" target="_blank">Three holes and a truck: What the PGA Tour’s AI playbook can teach enterprise IT</a> <small>siliconangle.com</small></li>
+<li><a href="https://siliconangle.com/2026/12/03/voice-ai-agent-orchestration-closer-customers-awsreinvent/" target="_blank">Voice brings AI agent orchestration closer to customers</a> <small>siliconangle.com</small></li>
+<li><a href="https://siliconangle.com/2026/12/03/data-analytics-shifts-duckdb-ai-agents-pick-tools-awsreinvent/" target="_blank">Data analytics shifts to DuckDB as AI agents pick the tools</a> <small>siliconangle.com</small></li>
+<li><a href="https://siliconangle.com/2026/12/03/ai-agent-surge-reshaping-aws-custom-silicon-awsreinvent/" target="_blank">Why a 10x surge in AI agents is reshaping custom silicon for AWS and the cloud</a> <small>siliconangle.com</small></li>
+<li><a href="https://siliconangle.com/2026/12/03/data-normalization-shapes-elastic-s-agentic-soc-analysts-awsreinvent/" target="_blank">Elastic develops armor for analysts as AI speeds up attackers</a> <small>siliconangle.com</small></li>
+<li><a href="https://siliconangle.com/2026/12/03/supabase-rebuilds-its-backend-agent-native-governance-awsreinvent/" target="_blank">Supabase rebuilds its backend for agent-native governance</a> <small>siliconangle.com</small></li>
+<li><a href="https://siliconangle.com/2026/12/03/salesforce-open-weight-ai-model-that-turns-spoken-requests-into-actions/" target="_blank">Salesforce releases open-weight AI model that turns spoken requests into actions</a> <small>siliconangle.com</small></li>
+<li><a href="https://siliconangle.com/2026/12/03/aws-executives-provable-trust-ai-agents-production-awsreinvent/" target="_blank">8 insights from AWS executives: Provable trust is moving AI agents into production</a> <small>siliconangle.com</small></li>
+<li><a href="https://siliconangle.com/2026/12/03/salesforce-gives-ai-agents-identities-of-their-own-and-a-collective-memory/" target="_blank">Salesforce gives AI agents identities of their own and a collective memory</a> <small>siliconangle.com</small></li>
+</ul>
+</details>
+<ul>
+<li>Intuit and OpenAI built NightFalcon to secure complex workflows <a href="https://openai.com/business/customer-stories/intuit" target="_blank">[1]</a>, and GoDaddy brought OpenAI’s Daybreak into its everyday security work <a href="https://openai.com/business/customer-stories/godaddy" target="_blank">[2]</a>, putting OpenAI-based security agents in production at two major companies.</li>
+<li>AWS announced new Continuum capabilities to boost AI security <a href="https://www.darkreading.com/cloud-security/aws-ai-agent-security-features-re-invent" target="_blank">[3]</a> and is betting that formal logic can keep AI agents in line <a href="https://spectrum.ieee.org/aws-greenlight-formal-logic-agents" target="_blank">[4]</a>, as it builds infrastructure for more ambitious agents <a href="https://aws.amazon.com/blogs/aws/aws-builds-for-more-ambitious-agents/" target="_blank">[5]</a> <a href="https://siliconangle.com/2026/12/05/cloud-2-builds-ai-primitives-agents-become-developers-awsreinvent/" target="_blank">[6]</a>.</li>
+<li>AWS is pitching a higher security standard and the economics of expertise as reasons to run agents on its platform <a href="https://aws.amazon.com/blogs/aws/aws-is-making-a-higher-standard-of-security-possible/" target="_blank">[7]</a> <a href="https://siliconangle.com/2026/12/05/aws-and-the-economics-of-expertise/" target="_blank">[8]</a>, while Elastic earned the AWS Data Competency <a href="https://www.elastic.co/blog/elastic-aws-data-competency" target="_blank">[9]</a> and promoted its own security offering <a href="https://intelligence.theregister.com/paper/view/21425" target="_blank">[10]</a>.</li>
+</ul>
+<p><strong>Why it matters:</strong> Security teams are moving from piloting AI agents to deploying them, and AWS’s emphasis on formal logic suggests enterprises will soon want mathematical guarantees of agent behavior, not just monitoring.</p>
+<p><strong>Cited sources:</strong></p>
+<ul>
+<li>[1] <a href="https://openai.com/business/customer-stories/intuit" target="_blank">Intuit and OpenAI build NightFalcon to secure complex workflows</a> <small>openai.com</small></li>
+<li>[2] <a href="https://openai.com/business/customer-stories/godaddy" target="_blank">How GoDaddy brings OpenAI Daybreak into everyday security work</a> <small>openai.com</small></li>
+<li>[3] <a href="https://www.darkreading.com/cloud-security/aws-ai-agent-security-features-re-invent" target="_blank">AWS Announces New Continuum Capabilities to Boost AI Security</a> <small>darkreading.com</small></li>
+<li>[4] <a href="https://spectrum.ieee.org/aws-greenlight-formal-logic-agents" target="_blank">AWS Bets Formal Logic Can Keep AI Agents in Line</a> <small>spectrum.ieee.org</small></li>
+<li>[5] <a href="https://aws.amazon.com/blogs/aws/aws-builds-for-more-ambitious-agents/" target="_blank">AWS builds for more ambitious agents</a> <small>aws.amazon.com</small></li>
+<li>[6] <a href="https://siliconangle.com/2026/12/05/cloud-2-builds-ai-primitives-agents-become-developers-awsreinvent/" target="_blank">Cloud 2.0 builds AI primitives as agents become developers</a> <small>siliconangle.com</small></li>
+<li>[7] <a href="https://aws.amazon.com/blogs/aws/aws-is-making-a-higher-standard-of-security-possible/" target="_blank">AWS is making a higher standard of security possible</a> <small>aws.amazon.com</small></li>
+<li>[8] <a href="https://siliconangle.com/2026/12/05/aws-and-the-economics-of-expertise/" target="_blank">AWS and the economics of expertise</a> <small>siliconangle.com</small></li>
+<li>[9] <a href="https://www.elastic.co/blog/elastic-aws-data-competency" target="_blank">Elastic achieves the new AWS Data Competency</a> <small>elastic.co</small></li>
+<li>[10] <a href="https://intelligence.theregister.com/paper/view/21425" target="_blank">Breaking barriers with Elastic</a> <small>intelligence.theregister.com</small></li>
+</ul>
+<h3 id="chinese-consumer-ai-hardware-launches"><a class="__permalink-h" href="#chinese-consumer-ai-hardware-launches" aria-label="chinese consumer ai hardware launches permalink">»</a>Chinese Consumer AI Hardware Launches</h3>
+<details>
+<summary><em>17 articles</em></summary>
+<ul>
+<li><a href="https://www.fastcompany.com/91650078/xiaomi-18-pro-ma-ai-cellphones?partner=rss&#x26;utm_source=rss&#x26;utm_medium=feed&#x26;utm_campaign=rss+fastcompany&#x26;utm_content=rss" target="_blank">The Xiaomi 18 Pro and 18 Pro Max make the case for how AI can improve your cellphone</a> <small>fastcompany.com</small></li>
+<li><a href="https://technode.com/2026/12/04/xiaomi-ai-glasses-pro-reportedly-adds-eye-tracking-and-50mp-camera/" target="_blank">Xiaomi AI Glasses Pro reportedly adds eye tracking and 50MP camera</a> <small>technode.com</small></li>
+<li><a href="https://pandaily.com/migu-music-mgc-music-chinese-style-model-china-ai-conference" target="_blank">Migu Music Formally Launches MGC Music Chinese-Style Model at China AI Conference</a> <small>pandaily.com</small></li>
+<li><a href="https://technode.com/2026/12/04/bytedances-pico-launches-space-pro-headset-with-separate-computing-unit/" target="_blank">ByteDance’s PICO launches Space Pro headset with separate computing unit</a> <small>technode.com</small></li>
+<li><a href="https://pandaily.com/horizon-robotics-holomotion-2-holobrain-unitree-g1-validation" target="_blank">Horizon Robotics Releases HoloMotion-2 Whole-Body Control Model With G1 Validation</a> <small>pandaily.com</small></li>
+<li><a href="https://technode.com/2026/12/03/xiaomi-opens-robotics-model-that-edits-training-scenes-across-multiple-cameras/" target="_blank">Xiaomi opens robotics model that edits training scenes across multiple cameras</a> <small>technode.com</small></li>
+<li><a href="https://pandaily.com/huawei-indoor-digital-base-station-caict-5g-a-ambient-iot-trial" target="_blank">Huawei Indoor Digital Base Station Meets CAICT 5G-A Ambient IoT Trial Metrics</a> <small>pandaily.com</small></li>
+<li><a href="https://technode.com/2026/12/03/xiaomi-18-to-feature-dual-200mp-leica-cameras-and-chinese-made-sensor/" target="_blank">Xiaomi 18 to feature dual 200MP Leica cameras and Chinese-made sensor</a> <small>technode.com</small></li>
+<li><a href="https://pandaily.com/xiaomi-robotics-u1-open-source-multi-view-generation-editing" target="_blank">Xiaomi Open-Sources Xiaomi-Robotics-U1 Multi-View Generation and Editing Model</a> <small>pandaily.com</small></li>
+<li><a href="https://technode.com/2026/12/02/huawei-to-unveil-pura-x-max-foldable-globally-on-december-10/" target="_blank">Huawei to unveil Pura X Max foldable globally on December 10</a> <small>technode.com</small></li>
+<li><a href="https://pandaily.com/pokebot-poke-aurora-robocurve-robodojo-rc" target="_blank">Poke-Aurora Leads Robocurve RoboDojo-RC Tier 1 Among Tested Robot Models</a> <small>pandaily.com</small></li>
+<li><a href="https://technode.com/2026/12/02/hoyoverse-opens-petit-planet-predownloads-ahead-of-december-4-global-launch/" target="_blank">HoYoverse opens Petit Planet predownloads ahead of December 4 global launch</a> <small>technode.com</small></li>
+<li><a href="https://pandaily.com/tencent-hy4-hym140-traces-hyprover" target="_blank">Tencent Publishes Hy4 HYM140 Results, Proof Traces and HyProver</a> <small>pandaily.com</small></li>
+<li><a href="https://technode.com/2026/12/02/insta360-launches-ace-pro-3-with-autofocus-and-variable-aperture/" target="_blank">Insta360 launches Ace Pro 3 with autofocus and variable aperture</a> <small>technode.com</small></li>
+<li><a href="https://pandaily.com/tencent-hy-embodied-apexio-1-0-open-source" target="_blank">Tencent Formally Open-Sources Hy-Embodied-Apexio-1.0 Robot Architecture</a> <small>pandaily.com</small></li>
+<li><a href="https://technode.com/2026/12/02/deepseek-opens-production-inference-code-for-huawei-ascend-chips/" target="_blank">DeepSeek opens production inference code for Huawei Ascend chips</a> <small>technode.com</small></li>
+<li><a href="https://technode.com/2026/12/01/huawei-cloud-brings-ascend-950-ai-computing-service-to-overseas-markets/" target="_blank">Huawei Cloud brings Ascend 950 AI computing service to overseas markets</a> <small>technode.com</small></li>
+</ul>
+</details>
+<ul>
+<li>Xiaomi’s 18 series dominates the launches: the 18 Pro and 18 Pro Max pitch AI as a phone upgrade <a href="https://www.fastcompany.com/91650078/xiaomi-18-pro-ma-ai-cellphones?partner=rss&#x26;utm_source=rss&#x26;utm_medium=feed&#x26;utm_campaign=rss+fastcompany&#x26;utm_content=rss" target="_blank">[1]</a>, while the base Xiaomi 18 reportedly gets dual 200MP Leica cameras and a Chinese-made sensor <a href="https://technode.com/2026/12/03/xiaomi-18-to-feature-dual-200mp-leica-cameras-and-chinese-made-sensor/" target="_blank">[2]</a> <a href="https://www.fastcompany.com/91650078/xiaomi-18-pro-ma-ai-cellphones?partner=rss&#x26;utm_source=rss&#x26;utm_medium=feed&#x26;utm_campaign=rss+fastcompany&#x26;utm_content=rss" target="_blank">[1]</a></li>
+<li>Wearables and headsets expand the hardware field: Xiaomi AI Glasses Pro reportedly add eye tracking and a 50MP camera <a href="https://technode.com/2026/12/04/xiaomi-ai-glasses-pro-reportedly-adds-eye-tracking-and-50mp-camera/" target="_blank">[3]</a>, ByteDance’s PICO launched the Space Pro headset with a separate computing unit <a href="https://technode.com/2026/12/04/bytedances-pico-launches-space-pro-headset-with-separate-computing-unit/" target="_blank">[4]</a>, and Huawei will unveil the Pura X Max foldable globally on December 10 <a href="https://technode.com/2026/12/02/huawei-to-unveil-pura-x-max-foldable-globally-on-december-10/" target="_blank">[5]</a></li>
+<li>Chinese firms also released AI and connectivity tech behind the devices: Xiaomi open-sourced Xiaomi-Robotics-U1 for multi-view generation and editing <a href="https://technode.com/2026/12/03/xiaomi-opens-robotics-model-that-edits-training-scenes-across-multiple-cameras/" target="_blank">[6]</a> <a href="https://pandaily.com/xiaomi-robotics-u1-open-source-multi-view-generation-editing" target="_blank">[7]</a>, Horizon Robotics released HoloMotion-2 with G1 validation <a href="https://pandaily.com/horizon-robotics-holomotion-2-holobrain-unitree-g1-validation" target="_blank">[8]</a>, Migu Music launched its MGC Chinese-style music model <a href="https://pandaily.com/migu-music-mgc-music-chinese-style-model-china-ai-conference" target="_blank">[9]</a>, and Huawei’s indoor digital base station met CAICT 5G-A Ambient IoT trial metrics <a href="https://pandaily.com/huawei-indoor-digital-base-station-caict-5g-a-ambient-iot-trial" target="_blank">[10]</a></li>
+</ul>
+<p><strong>Why it matters:</strong> Chinese companies are building AI across phones, glasses, headsets, robotics and networks at once, and open-sourcing models like Xiaomi’s gives them a way to set standards beyond their own devices.</p>
+<p><strong>Cited sources:</strong></p>
+<ul>
+<li>[1] <a href="https://www.fastcompany.com/91650078/xiaomi-18-pro-ma-ai-cellphones?partner=rss&#x26;utm_source=rss&#x26;utm_medium=feed&#x26;utm_campaign=rss+fastcompany&#x26;utm_content=rss" target="_blank">The Xiaomi 18 Pro and 18 Pro Max make the case for how AI can improve your cellphone</a> <small>fastcompany.com</small></li>
+<li>[2] <a href="https://technode.com/2026/12/03/xiaomi-18-to-feature-dual-200mp-leica-cameras-and-chinese-made-sensor/" target="_blank">Xiaomi 18 to feature dual 200MP Leica cameras and Chinese-made sensor</a> <small>technode.com</small></li>
+<li>[3] <a href="https://technode.com/2026/12/04/xiaomi-ai-glasses-pro-reportedly-adds-eye-tracking-and-50mp-camera/" target="_blank">Xiaomi AI Glasses Pro reportedly adds eye tracking and 50MP camera</a> <small>technode.com</small></li>
+<li>[4] <a href="https://technode.com/2026/12/04/bytedances-pico-launches-space-pro-headset-with-separate-computing-unit/" target="_blank">ByteDance’s PICO launches Space Pro headset with separate computing unit</a> <small>technode.com</small></li>
+<li>[5] <a href="https://technode.com/2026/12/02/huawei-to-unveil-pura-x-max-foldable-globally-on-december-10/" target="_blank">Huawei to unveil Pura X Max foldable globally on December 10</a> <small>technode.com</small></li>
+<li>[6] <a href="https://technode.com/2026/12/03/xiaomi-opens-robotics-model-that-edits-training-scenes-across-multiple-cameras/" target="_blank">Xiaomi opens robotics model that edits training scenes across multiple cameras</a> <small>technode.com</small></li>
+<li>[7] <a href="https://pandaily.com/xiaomi-robotics-u1-open-source-multi-view-generation-editing" target="_blank">Xiaomi Open-Sources Xiaomi-Robotics-U1 Multi-View Generation and Editing Model</a> <small>pandaily.com</small></li>
+<li>[8] <a href="https://pandaily.com/horizon-robotics-holomotion-2-holobrain-unitree-g1-validation" target="_blank">Horizon Robotics Releases HoloMotion-2 Whole-Body Control Model With G1 Validation</a> <small>pandaily.com</small></li>
+<li>[9] <a href="https://pandaily.com/migu-music-mgc-music-chinese-style-model-china-ai-conference" target="_blank">Migu Music Formally Launches MGC Music Chinese-Style Model at China AI Conference</a> <small>pandaily.com</small></li>
+<li>[10] <a href="https://pandaily.com/huawei-indoor-digital-base-station-caict-5g-a-ambient-iot-trial" target="_blank">Huawei Indoor Digital Base Station Meets CAICT 5G-A Ambient IoT Trial Metrics</a> <small>pandaily.com</small></li>
+</ul>
+<h3 id="ai-agent-governance-and-controls"><a class="__permalink-h" href="#ai-agent-governance-and-controls" aria-label="ai agent governance and controls permalink">»</a>AI Agent Governance and Controls</h3>
+<details>
+<summary><em>16 articles</em></summary>
+<ul>
+<li><a href="https://datainnovation.org/2026/11/agentic-commerce-needs-better-fraud-controls-not-more-friction/" target="_blank">Agentic Commerce Needs Better Fraud Controls, Not More Friction</a> <small>datainnovation.org</small></li>
+<li><a href="https://techcrunch.com/2026/12/04/the-biggest-obstacle-to-runaway-ai-is-paying-for-compute/" target="_blank">The biggest obstacle to runaway AI is paying for compute</a> <small>techcrunch.com</small></li>
+<li><a href="https://www.technologyreview.com/2026/12/03/1148873/rethinking-governance-for-ai-at-scale/" target="_blank">Rethinking governance for AI at scale</a> <small>technologyreview.com</small></li>
+<li><a href="https://spectrum.ieee.org/ai-safety-aviation-lessons" target="_blank">AI Safety Has a Lot to Learn From Aviation</a> <small>spectrum.ieee.org</small></li>
+<li><a href="https://siliconangle.com/2026/12/03/data-agents-citizen-developers-shadow-it-awsreinvent/" target="_blank">Data agents and citizen developers advance shadow IT</a> <small>siliconangle.com</small></li>
+<li><a href="https://www.fastcompany.com/91650819/ai-police-reports-time-errors-research?partner=rss&#x26;utm_source=rss&#x26;utm_medium=feed&#x26;utm_campaign=rss+fastcompany&#x26;utm_content=rss" target="_blank">AI is writing police reports, but how effective is it?</a> <small>fastcompany.com</small></li>
+<li><a href="https://www.darkreading.com/vulnerabilities-threats/who-is-accountable-ai-agents-running-your-network" target="_blank">Who's Responsible for the AI Agents Running in Your Network?</a> <small>darkreading.com</small></li>
+<li><a href="https://www.bleepingcomputer.com/news/security/vibe-hacking-ai-lowers-the-bar-for-tinkerers-and-attackers/" target="_blank">Vibe hacking: AI lowers the bar for tinkerers and attackers</a> <small>bleepingcomputer.com</small></li>
+<li><a href="https://www.analyticsvidhya.com/blog/2026/12/understanding-ai-governance-frameworks-principles/" target="_blank">Understanding AI Governance: Frameworks, Principles, and Best Practices</a> <small>analyticsvidhya.com</small></li>
+<li><a href="https://techcrunch.com/2026/12/04/the-biggest-obstacle-to-runaway-ai-is-paying-for-compute/" target="_blank">The biggest obstacle to runaway AI is paying for compute</a> <small>techcrunch.com</small></li>
+<li><a href="https://www.technologyreview.com/2026/12/01/1149847/securing-the-enterprise-with-ai-detection-and-response/" target="_blank">Securing the enterprise with AI detection and response</a> <small>technologyreview.com</small></li>
+<li><a href="https://siliconangle.com/2026/12/03/agent-orchestration-ibm-ties-ai-costs-workloads-agents-awsreinvent/" target="_blank">Agent orchestration becomes the harder AI problem as agents multiply</a> <small>siliconangle.com</small></li>
+<li><a href="https://www.technologyreview.com/2026/12/03/1148908/building-for-two-complementary-modes-of-ai-work/" target="_blank">Building for two complementary modes of AI work</a> <small>technologyreview.com</small></li>
+<li><a href="https://www.technologyreview.com/2026/12/01/1148091/raising-the-stakes-for-enterprise-networks-with-ai-modernization/" target="_blank">Raising the stakes for enterprise networks with AI modernization</a> <small>technologyreview.com</small></li>
+<li><a href="https://www.technologyreview.com/2026/12/03/1148873/rethinking-governance-for-ai-at-scale/" target="_blank">Rethinking governance for AI at scale</a> <small>technologyreview.com</small></li>
+<li><a href="https://www.technologyreview.com/2026/12/03/1148908/building-for-two-complementary-modes-of-ai-work/" target="_blank">Building for two complementary modes of AI work</a> <small>technologyreview.com</small></li>
+</ul>
+</details>
+<ul>
+<li>Enterprises are struggling to assign accountability for AI agents operating inside their networks <a href="https://www.darkreading.com/vulnerabilities-threats/who-is-accountable-ai-agents-running-your-network" target="_blank">[1]</a>, while data agents and citizen developers expand shadow IT beyond security teams’ view <a href="https://siliconangle.com/2026/12/03/data-agents-citizen-developers-shadow-it-awsreinvent/" target="_blank">[2]</a> and “vibe hacking” tools lower the skill needed to mount attacks <a href="https://www.bleepingcomputer.com/news/security/vibe-hacking-ai-lowers-the-bar-for-tinkerers-and-attackers/" target="_blank">[3]</a>.</li>
+<li>Governance guidance is converging on formal frameworks and principles for deploying AI at scale <a href="https://www.technologyreview.com/2026/12/03/1148873/rethinking-governance-for-ai-at-scale/" target="_blank">[4]</a> <a href="https://www.analyticsvidhya.com/blog/2026/12/understanding-ai-governance-frameworks-principles/" target="_blank">[5]</a>, with aviation’s safety culture of incident reporting and rigorous oversight cited as a model for AI <a href="https://spectrum.ieee.org/ai-safety-aviation-lessons" target="_blank">[6]</a>.</li>
+<li>Sector-specific risks are surfacing: agentic commerce calls for stronger fraud controls rather than added checkout friction <a href="https://datainnovation.org/2026/11/agentic-commerce-needs-better-fraud-controls-not-more-friction/" target="_blank">[7]</a>, police departments are using AI to write reports whose effectiveness remains unproven <a href="https://www.fastcompany.com/91650819/ai-police-reports-time-errors-research?partner=rss&#x26;utm_source=rss&#x26;utm_medium=feed&#x26;utm_campaign=rss+fastcompany&#x26;utm_content=rss" target="_blank">[8]</a>, and the cost of compute is the main practical limit on runaway AI <a href="https://techcrunch.com/2026/12/04/the-biggest-obstacle-to-runaway-ai-is-paying-for-compute/" target="_blank">[9]</a>.</li>
+</ul>
+<p><strong>Why it matters:</strong> AI agents are spreading faster than the ownership, oversight, and fraud-prevention structures meant to contain them, so organizations that don’t define accountability now will have to retrofit controls after incidents occur.</p>
+<p><strong>Cited sources:</strong></p>
+<ul>
+<li>[1] <a href="https://www.darkreading.com/vulnerabilities-threats/who-is-accountable-ai-agents-running-your-network" target="_blank">Who’s Responsible for the AI Agents Running in Your Network?</a> <small>darkreading.com</small></li>
+<li>[2] <a href="https://siliconangle.com/2026/12/03/data-agents-citizen-developers-shadow-it-awsreinvent/" target="_blank">Data agents and citizen developers advance shadow IT</a> <small>siliconangle.com</small></li>
+<li>[3] <a href="https://www.bleepingcomputer.com/news/security/vibe-hacking-ai-lowers-the-bar-for-tinkerers-and-attackers/" target="_blank">Vibe hacking: AI lowers the bar for tinkerers and attackers</a> <small>bleepingcomputer.com</small></li>
+<li>[4] <a href="https://www.technologyreview.com/2026/12/03/1148873/rethinking-governance-for-ai-at-scale/" target="_blank">Rethinking governance for AI at scale</a> <small>technologyreview.com</small></li>
+<li>[5] <a href="https://www.analyticsvidhya.com/blog/2026/12/understanding-ai-governance-frameworks-principles/" target="_blank">Understanding AI Governance: Frameworks, Principles, and Best Practices</a> <small>analyticsvidhya.com</small></li>
+<li>[6] <a href="https://spectrum.ieee.org/ai-safety-aviation-lessons" target="_blank">AI Safety Has a Lot to Learn From Aviation</a> <small>spectrum.ieee.org</small></li>
+<li>[7] <a href="https://datainnovation.org/2026/11/agentic-commerce-needs-better-fraud-controls-not-more-friction/" target="_blank">Agentic Commerce Needs Better Fraud Controls, Not More Friction</a> <small>datainnovation.org</small></li>
+<li>[8] <a href="https://www.fastcompany.com/91650819/ai-police-reports-time-errors-research?partner=rss&#x26;utm_source=rss&#x26;utm_medium=feed&#x26;utm_campaign=rss+fastcompany&#x26;utm_content=rss" target="_blank">AI is writing police reports, but how effective is it?</a> <small>fastcompany.com</small></li>
+<li>[9] <a href="https://techcrunch.com/2026/12/04/the-biggest-obstacle-to-runaway-ai-is-paying-for-compute/" target="_blank">The biggest obstacle to runaway AI is paying for compute</a> <small>techcrunch.com</small></li>
+</ul>
+<h3 id="tesla-fsd-and-china-autonomous-driving"><a class="__permalink-h" href="#tesla-fsd-and-china-autonomous-driving" aria-label="tesla fsd and china autonomous driving permalink">»</a>Tesla FSD and China Autonomous Driving</h3>
+<details>
+<summary><em>16 articles</em></summary>
+<ul>
+<li><a href="https://arstechnica.com/gadgets/2026/11/chinas-new-export-rules-may-block-us-access-to-robotics-hardware/" target="_blank">China’s new export rules may block US access to robotics hardware</a> <small>arstechnica.com</small></li>
+<li><a href="https://www.bbc.co.uk/news/articles/ckpdwyxg0nn7o?at_medium=RSS&#x26;at_campaign=rss" target="_blank">China seeks to regulate relationships between humans and robots</a> <small>bbc.co.uk</small></li>
+<li><a href="https://www.therobotreport.com/china-imposes-export-controls-on-robotics/" target="_blank">China imposes export controls on robotics</a> <small>therobotreport.com</small></li>
+<li><a href="https://electrek.co/2026/12/04/musk-admits-tesla-hw3-chip-defect-millions/" target="_blank">Elon Musk admits millions of Tesla HW3 cars shipped with a defective chip</a> <small>electrek.co</small></li>
+<li><a href="https://technode.com/2026/12/04/tesla-begins-fsd-based-assisted-driving-rollout-in-china/" target="_blank">Tesla begins FSD-based assisted-driving rollout in China</a> <small>technode.com</small></li>
+<li><a href="https://electrek.co/2026/12/04/tesla-china-partial-approval-assisted-driving-vs-fsd/" target="_blank">Tesla’s ‘partial’ China approval: $9,600 for hands-on, older FSD v14</a> <small>electrek.co</small></li>
+<li><a href="https://technode.com/2026/12/03/chinas-robotaxi-push-puts-its-business-models-to-a-new-test/" target="_blank">China’s robotaxi push puts its business models to a new test</a> <small>technode.com</small></li>
+<li><a href="https://electrek.co/2026/12/03/tesla-ai4-5-chip-cancelled-no-next-car-computer/" target="_blank">Tesla reportedly kills AI4.5 chip, leaving cars with no next computer</a> <small>electrek.co</small></li>
+<li><a href="https://technode.com/2026/12/03/byds-hungary-car-plant-targets-2027-start-and-300000-annual-capacity/" target="_blank">BYD’s Hungary car plant targets 2027 start and 300,000 annual capacity</a> <small>technode.com</small></li>
+<li><a href="https://technode.com/2026/12/03/byd-secures-permit-for-level-3-driving-tests-at-120-km-h/" target="_blank">BYD secures permit for Level 3 driving tests at 120 km/h</a> <small>technode.com</small></li>
+<li><a href="https://technode.com/2026/12/03/byd-brings-shark-pickup-to-china-at-about-32500/" target="_blank">BYD brings Shark pickup to China at about $32,500</a> <small>technode.com</small></li>
+<li><a href="https://technode.com/2026/12/02/geely-creates-international-research-institute-to-accelerate-overseas-vehicle-development/" target="_blank">Geely creates international research institute to accelerate overseas vehicle development</a> <small>technode.com</small></li>
+<li><a href="https://technode.com/2026/12/02/xpeng-plans-to-sell-turing-chips-to-rival-automakers-and-robotics-companies/" target="_blank">Xpeng plans to sell Turing chips to rival automakers and robotics companies</a> <small>technode.com</small></li>
+<li><a href="https://technode.com/2026/12/01/china-introduces-export-controls-on-certain-robots-and-related-technology/" target="_blank">China introduces export controls on certain robots and related technology</a> <small>technode.com</small></li>
+<li><a href="https://technode.com/2026/12/01/huawei-backed-aito-enters-uae-with-two-suvs-and-begins-deliveries/" target="_blank">Huawei-backed Aito enters UAE with two SUVs and begins deliveries</a> <small>technode.com</small></li>
+<li><a href="https://technode.com/2026/11/30/xpeng-plans-megawatt-charging-rollout-in-germany-and-australia/" target="_blank">Xpeng plans megawatt charging rollout in Germany and Australia</a> <small>technode.com</small></li>
+</ul>
+</details>
+<ul>
+<li>Tesla began its FSD-based assisted-driving rollout in China <a href="https://technode.com/2026/12/04/tesla-begins-fsd-based-assisted-driving-rollout-in-china/" target="_blank">[1]</a>, but the approval is only partial: $9,600 buys a hands-on version built on the older FSD v14 <a href="https://electrek.co/2026/12/04/tesla-china-partial-approval-assisted-driving-vs-fsd/" target="_blank">[2]</a>.</li>
+<li>Tesla’s hardware problems are mounting: Elon Musk admitted that millions of HW3 cars shipped with a defective chip <a href="https://electrek.co/2026/12/04/musk-admits-tesla-hw3-chip-defect-millions/" target="_blank">[3]</a>, and Tesla reportedly killed the AI4.5 chip, leaving cars with no next computer <a href="https://electrek.co/2026/12/03/tesla-ai4-5-chip-cancelled-no-next-car-computer/" target="_blank">[4]</a>.</li>
+<li>China is tightening control over robotics through export controls that may block US access to robotics hardware <a href="https://arstechnica.com/gadgets/2026/11/chinas-new-export-rules-may-block-us-access-to-robotics-hardware/" target="_blank">[5]</a> <a href="https://www.therobotreport.com/china-imposes-export-controls-on-robotics/" target="_blank">[6]</a>, while BYD secured a permit for Level 3 driving tests at 120 km/h <a href="https://technode.com/2026/12/03/byd-secures-permit-for-level-3-driving-tests-at-120-km-h/" target="_blank">[7]</a> and Chinese robotaxi operators face new business-model tests <a href="https://technode.com/2026/12/03/chinas-robotaxi-push-puts-its-business-models-to-a-new-test/" target="_blank">[8]</a>.</li>
+</ul>
+<p><strong>Why it matters:</strong> Tesla enters China with a limited FSD product and an unresolved chip roadmap, just as Chinese rivals like BYD advance Level 3 autonomy and Beijing restricts the robotics hardware that US firms depend on.</p>
+<p><strong>Cited sources:</strong></p>
+<ul>
+<li>[1] <a href="https://technode.com/2026/12/04/tesla-begins-fsd-based-assisted-driving-rollout-in-china/" target="_blank">Tesla begins FSD-based assisted-driving rollout in China</a> <small>technode.com</small></li>
+<li>[2] <a href="https://electrek.co/2026/12/04/tesla-china-partial-approval-assisted-driving-vs-fsd/" target="_blank">Tesla’s ‘partial’ China approval: $9,600 for hands-on, older FSD v14</a> <small>electrek.co</small></li>
+<li>[3] <a href="https://electrek.co/2026/12/04/musk-admits-tesla-hw3-chip-defect-millions/" target="_blank">Elon Musk admits millions of Tesla HW3 cars shipped with a defective chip</a> <small>electrek.co</small></li>
+<li>[4] <a href="https://electrek.co/2026/12/03/tesla-ai4-5-chip-cancelled-no-next-car-computer/" target="_blank">Tesla reportedly kills AI4.5 chip, leaving cars with no next computer</a> <small>electrek.co</small></li>
+<li>[5] <a href="https://arstechnica.com/gadgets/2026/11/chinas-new-export-rules-may-block-us-access-to-robotics-hardware/" target="_blank">China’s new export rules may block US access to robotics hardware</a> <small>arstechnica.com</small></li>
+<li>[6] <a href="https://www.therobotreport.com/china-imposes-export-controls-on-robotics/" target="_blank">China imposes export controls on robotics</a> <small>therobotreport.com</small></li>
+<li>[7] <a href="https://technode.com/2026/12/03/byd-secures-permit-for-level-3-driving-tests-at-120-km-h/" target="_blank">BYD secures permit for Level 3 driving tests at 120 km/h</a> <small>technode.com</small></li>
+<li>[8] <a href="https://technode.com/2026/12/03/chinas-robotaxi-push-puts-its-business-models-to-a-new-test/" target="_blank">China’s robotaxi push puts its business models to a new test</a> <small>technode.com</small></li>
+</ul>
+<h3 id="bytedance-ai-products-and-strategy"><a class="__permalink-h" href="#bytedance-ai-products-and-strategy" aria-label="bytedance ai products and strategy permalink">»</a>ByteDance AI Products and Strategy</h3>
+<details>
+<summary><em>11 articles</em></summary>
+<ul>
+<li><a href="https://technode.com/2026/12/03/bytedance-reportedly-puts-capcut-and-dreamina-under-tiktok-executive-zhi-ying/" target="_blank">ByteDance reportedly puts CapCut and Dreamina under TikTok executive Zhi Ying</a> <small>technode.com</small></li>
+<li><a href="https://pandaily.com/dreamina-desktop-client-professional-video-creators" target="_blank">Dreamina Launches Desktop Client for Professional Video Creators</a> <small>pandaily.com</small></li>
+<li><a href="https://technode.com/2026/12/03/bytedance-opens-doubao-works-ai-coworkers-to-enterprise-customers/" target="_blank">ByteDance opens Doubao Work’s AI coworkers to enterprise customers</a> <small>technode.com</small></li>
+<li><a href="https://pandaily.com/douyin-open-platform-douyin-open-cli-agent-skill" target="_blank">Douyin Open Platform Releases Official douyin-open-cli and Agent Skill</a> <small>pandaily.com</small></li>
+<li><a href="https://technode.com/2026/12/02/bytedance-launches-seed-tts-3-0-with-more-than-1000-voices/" target="_blank">ByteDance launches Seed TTS 3.0 with more than 1,000 voices</a> <small>technode.com</small></li>
+<li><a href="https://pandaily.com/tencent-toast-web-version-myapp-creative-apps-section" target="_blank">Tencent Toast Launches a Web Version and a Creative-Apps Section on MyApp</a> <small>pandaily.com</small></li>
+<li><a href="https://technode.com/2026/12/01/bytedance-launches-seed-audio-1-5-with-video-references-and-separate-audio-tracks/" target="_blank">ByteDance launches Seed Audio 1.5 with video references and separate audio tracks</a> <small>technode.com</small></li>
+<li><a href="https://pandaily.com/doubao-work-ai-coworker-formal-opening-enterprise" target="_blank">Doubao Work Formally Opens AI Coworker to All Enterprise Customers</a> <small>pandaily.com</small></li>
+<li><a href="https://technode.com/2026/12/01/bytedance-reportedly-plans-seedance-3-0-release-in-late-december/" target="_blank">ByteDance reportedly plans Seedance 3.0 release in late December</a> <small>technode.com</small></li>
+<li><a href="https://technode.com/2026/11/30/tencent-launches-chatterfly-voice-assistant-for-writing-and-editing/" target="_blank">Tencent launches Chatterfly voice assistant for writing and editing</a> <small>technode.com</small></li>
+<li><a href="https://technode.com/2026/12/01/deepseek-recruits-for-office-and-computer-use-ai-agent-teams/" target="_blank">DeepSeek recruits for office and computer-use AI agent teams</a> <small>technode.com</small></li>
+</ul>
+</details>
+<p>Sources <a href="https://pandaily.com/tencent-toast-web-version-myapp-creative-apps-section" target="_blank">[1]</a> and <a href="https://technode.com/2026/11/30/tencent-launches-chatterfly-voice-assistant-for-writing-and-editing/" target="_blank">[2]</a> cover Tencent, not ByteDance, but eight of the ten sources share the ByteDance AI products and strategy theme, so the topic is coherent and I wrote the summary from those.</p>
+<ul>
+<li>ByteDance opened Doubao Work’s AI coworkers to all enterprise customers <a href="https://technode.com/2026/12/03/bytedance-opens-doubao-works-ai-coworkers-to-enterprise-customers/" target="_blank">[3]</a> <a href="https://pandaily.com/doubao-work-ai-coworker-formal-opening-enterprise" target="_blank">[4]</a>, and launched Seed TTS 3.0 with more than 1,000 voices <a href="https://technode.com/2026/12/02/bytedance-launches-seed-tts-3-0-with-more-than-1000-voices/" target="_blank">[5]</a> and Seed Audio 1.5 with video references and separate audio tracks <a href="https://technode.com/2026/12/01/bytedance-launches-seed-audio-1-5-with-video-references-and-separate-audio-tracks/" target="_blank">[6]</a></li>
+<li>ByteDance reportedly put CapCut and Dreamina under TikTok executive Zhi Ying <a href="https://technode.com/2026/12/03/bytedance-reportedly-puts-capcut-and-dreamina-under-tiktok-executive-zhi-ying/" target="_blank">[7]</a>, while Dreamina launched a desktop client for professional video creators <a href="https://pandaily.com/dreamina-desktop-client-professional-video-creators" target="_blank">[8]</a> and Seedance 3.0 is reportedly planned for late December <a href="https://technode.com/2026/12/01/bytedance-reportedly-plans-seedance-3-0-release-in-late-december/" target="_blank">[9]</a></li>
+<li>Douyin’s Open Platform released an official douyin-open-cli and Agent Skill <a href="https://pandaily.com/douyin-open-platform-douyin-open-cli-agent-skill" target="_blank">[10]</a>, extending ByteDance’s AI tooling to developers</li>
+</ul>
+<p><strong>Why it matters:</strong> ByteDance is pushing AI across enterprise software, audio, video creation and developer tooling at once, while consolidating its creative apps under one executive. That puts it in direct competition with Western and Chinese rivals across the whole AI content stack.</p>
+<p><strong>Cited sources:</strong></p>
+<ul>
+<li>[1] <a href="https://pandaily.com/tencent-toast-web-version-myapp-creative-apps-section" target="_blank">Tencent Toast Launches a Web Version and a Creative-Apps Section on MyApp</a> <small>pandaily.com</small></li>
+<li>[2] <a href="https://technode.com/2026/11/30/tencent-launches-chatterfly-voice-assistant-for-writing-and-editing/" target="_blank">Tencent launches Chatterfly voice assistant for writing and editing</a> <small>technode.com</small></li>
+<li>[3] <a href="https://technode.com/2026/12/03/bytedance-opens-doubao-works-ai-coworkers-to-enterprise-customers/" target="_blank">ByteDance opens Doubao Work’s AI coworkers to enterprise customers</a> <small>technode.com</small></li>
+<li>[4] <a href="https://pandaily.com/doubao-work-ai-coworker-formal-opening-enterprise" target="_blank">Doubao Work Formally Opens AI Coworker to All Enterprise Customers</a> <small>pandaily.com</small></li>
+<li>[5] <a href="https://technode.com/2026/12/02/bytedance-launches-seed-tts-3-0-with-more-than-1000-voices/" target="_blank">ByteDance launches Seed TTS 3.0 with more than 1,000 voices</a> <small>technode.com</small></li>
+<li>[6] <a href="https://technode.com/2026/12/01/bytedance-launches-seed-audio-1-5-with-video-references-and-separate-audio-tracks/" target="_blank">ByteDance launches Seed Audio 1.5 with video references and separate audio tracks</a> <small>technode.com</small></li>
+<li>[7] <a href="https://technode.com/2026/12/03/bytedance-reportedly-puts-capcut-and-dreamina-under-tiktok-executive-zhi-ying/" target="_blank">ByteDance reportedly puts CapCut and Dreamina under TikTok executive Zhi Ying</a> <small>technode.com</small></li>
+<li>[8] <a href="https://pandaily.com/dreamina-desktop-client-professional-video-creators" target="_blank">Dreamina Launches Desktop Client for Professional Video Creators</a> <small>pandaily.com</small></li>
+<li>[9] <a href="https://technode.com/2026/12/01/bytedance-reportedly-plans-seedance-3-0-release-in-late-december/" target="_blank">ByteDance reportedly plans Seedance 3.0 release in late December</a> <small>technode.com</small></li>
+<li>[10] <a href="https://pandaily.com/douyin-open-platform-douyin-open-cli-agent-skill" target="_blank">Douyin Open Platform Releases Official douyin-open-cli and Agent Skill</a> <small>pandaily.com</small></li>
+</ul>
+<h3 id="openai-model-riemann-hypothesis-proof"><a class="__permalink-h" href="#openai-model-riemann-hypothesis-proof" aria-label="openai model riemann hypothesis proof permalink">»</a>OpenAI Model Riemann Hypothesis Proof</h3>
+<details>
+<summary><em>10 articles</em></summary>
+<ul>
+<li><a href="https://www.lesswrong.com/posts/Adjj59LveecqAt4sb/incompleteness-is-beyond-the-logic-of-provability" target="_blank">Incompleteness is beyond the logic of provability</a> <small>lesswrong.com</small></li>
+<li><a href="https://www.wired.com/story/ai-generated-math-problems-humans-fix-it/" target="_blank">AI-Generated Math Is Littered With Problems. Humans Are Trying to Fix It With AI</a> <small>wired.com</small></li>
+<li><a href="https://the-decoder.com/clay-mathematics-institute-calls-the-riemann-proof-a-moment-of-enormous-historic-significance-but-wont-pay-until-humans-understand-it/" target="_blank">Clay Mathematics Institute calls the Riemann proof "a moment of enormous historic significance" but won't pay until humans understand it</a> <small>the-decoder.com</small></li>
+<li><a href="https://spectrum.ieee.org/riemann-ai-proof" target="_blank">The Proof That Shook Mathematics</a> <small>spectrum.ieee.org</small></li>
+<li><a href="https://siliconangle.com/2026/12/03/math-proofs-essential-ai-attacks-speed-up-awsreinvent/" target="_blank">Why math proofs are becoming essential as AI-powered attacks shrink to seconds</a> <small>siliconangle.com</small></li>
+<li><a href="https://www.ft.com/content/96b3b815-0d4b-4525-9161-367bd530b16b?syn-25a6b1a6=1" target="_blank">God’s whispers, delivered by unicycle</a> <small>ft.com</small></li>
+<li><a href="https://www.newscientist.com/article/2602472-openai-solved-a-huge-problem-in-computer-science-and-didnt-even-notice/?utm_campaign=RSS|NSNS&#x26;utm_content=home&#x26;utm_medium=RSS&#x26;utm_source=NSNS" target="_blank">OpenAI solved a huge problem in computer science and didn’t even notice</a> <small>newscientist.com</small></li>
+<li><a href="https://www.youtube.com/watch?v=2xupbb_ULxg" target="_blank">Can We Trust an AI Proof of the Riemann Hypothesis? - Computerphile</a> <small>youtube.com</small></li>
+<li><a href="https://the-decoder.com/an-openai-model-could-close-a-chapter-in-mathematics-spanning-more-than-a-century-if-its-claimed-proof-holds-up/" target="_blank">An OpenAI model could close a chapter in mathematics spanning more than a century if its claimed proof holds up</a> <small>the-decoder.com</small></li>
+<li><a href="https://www.youtube.com/shorts/lu3m3ROlnfE" target="_blank">AI Math Proofs, The Factorization Analogy- Computerphile</a> <small>youtube.com</small></li>
+</ul>
+</details>
+<ul>
+<li>An OpenAI model produced a claimed proof of the Riemann Hypothesis, which could close a chapter in mathematics spanning more than a century if it holds up <a href="https://the-decoder.com/an-openai-model-could-close-a-chapter-in-mathematics-spanning-more-than-a-century-if-its-claimed-proof-holds-up/" target="_blank">[1]</a> <a href="https://spectrum.ieee.org/riemann-ai-proof" target="_blank">[2]</a></li>
+<li>The Clay Mathematics Institute called the proof “a moment of enormous historic significance” but won’t pay the prize until humans understand it <a href="https://the-decoder.com/clay-mathematics-institute-calls-the-riemann-proof-a-moment-of-enormous-historic-significance-but-wont-pay-until-humans-understand-it/" target="_blank">[3]</a></li>
+<li>Mathematicians and researchers question whether an AI proof can be trusted, citing AI-generated math that is littered with problems, and are using AI itself to verify and fix it <a href="https://www.youtube.com/watch?v=2xupbb_ULxg" target="_blank">[4]</a> <a href="https://www.wired.com/story/ai-generated-math-problems-humans-fix-it/" target="_blank">[5]</a> <a href="https://www.youtube.com/shorts/lu3m3ROlnfE" target="_blank">[6]</a></li>
+</ul>
+<p><strong>Why it matters:</strong> A proof no human can verify is not yet a proof, so the Riemann claim will test whether mathematics can build trust in machine-generated results before it accepts them.</p>
+<p><strong>Cited sources:</strong></p>
+<ul>
+<li>[1] <a href="https://the-decoder.com/an-openai-model-could-close-a-chapter-in-mathematics-spanning-more-than-a-century-if-its-claimed-proof-holds-up/" target="_blank">An OpenAI model could close a chapter in mathematics spanning more than a century if its claimed proof holds up</a> <small>the-decoder.com</small></li>
+<li>[2] <a href="https://spectrum.ieee.org/riemann-ai-proof" target="_blank">The Proof That Shook Mathematics</a> <small>spectrum.ieee.org</small></li>
+<li>[3] <a href="https://the-decoder.com/clay-mathematics-institute-calls-the-riemann-proof-a-moment-of-enormous-historic-significance-but-wont-pay-until-humans-understand-it/" target="_blank">Clay Mathematics Institute calls the Riemann proof “a moment of enormous historic significance” but won’t pay until humans understand it</a> <small>the-decoder.com</small></li>
+<li>[4] <a href="https://www.youtube.com/watch?v=2xupbb_ULxg" target="_blank">Can We Trust an AI Proof of the Riemann Hypothesis? - Computerphile</a> <small>youtube.com</small></li>
+<li>[5] <a href="https://www.wired.com/story/ai-generated-math-problems-humans-fix-it/" target="_blank">AI-Generated Math Is Littered With Problems. Humans Are Trying to Fix It With AI</a> <small>wired.com</small></li>
+<li>[6] <a href="https://www.youtube.com/shorts/lu3m3ROlnfE" target="_blank">AI Math Proofs, The Factorization Analogy- Computerphile</a> <small>youtube.com</small></li>
+</ul>
+<h3 id="ai-reshaping-entry-level-jobs"><a class="__permalink-h" href="#ai-reshaping-entry-level-jobs" aria-label="ai reshaping entry level jobs permalink">»</a>AI Reshaping Entry-Level Jobs</h3>
+<details>
+<summary><em>10 articles</em></summary>
+<ul>
+<li><a href="https://www.newcomer.co/p/cybersecurity-fears-and-the-jensen" target="_blank">Cybersecurity Fears &#x26; the Jensen Huang Scandal Make for a Volatile Week in AI</a> <small>newcomer.co</small></li>
+<li><a href="https://siliconangle.com/2026/12/03/poor-resource-utilization-ai-capacity-idle-awsreinvent/" target="_blank">Poor resource utilization leaves AI capacity idle amid shortages</a> <small>siliconangle.com</small></li>
+<li><a href="https://www.theregister.com/software/2026/12/03/zoho-stops-training-developers-because-it-doesnt-think-theyll-get-jobs/5314169" target="_blank">Zoho stops training developers because it doesn’t think they’ll get jobs</a> <small>theregister.com</small></li>
+<li><a href="https://www.cnbc.com/2026/12/05/ai-job-market-hiring-workplace-changes.html" target="_blank">AI is changing the labor market — even if it’s not killing jobs</a> <small>cnbc.com</small></li>
+<li><a href="https://www.ft.com/content/3466afbc-a801-4513-8e3a-bf05690cd7da?syn-25a6b1a6=1" target="_blank">Economists study AI’s effect on labour. Now it is coming for their jobs</a> <small>ft.com</small></li>
+<li><a href="https://www.theguardian.com/technology/2026/dec/05/how-ai-is-distorting-job-market-jobseekers-recruitment-applications-unemployment-australia" target="_blank">‘They’re all trying to outsmart each other’: how AI is distorting the jobs market for seekers and recruiters alike</a> <small>theguardian.com</small></li>
+<li><a href="https://www.zdnet.com/innovation/ai-entry-level-jobs-impact-hiring/" target="_blank">AI isn’t killing entry-level jobs – it’s changing what employers want</a> <small>zdnet.com</small></li>
+<li><a href="https://www.cnbc.com/2026/12/06/ai-engineering-jobs-career-work.html" target="_blank">AI is changing engineering’s grunt work. Could that help solve its skills shortage?</a> <small>cnbc.com</small></li>
+<li><a href="https://www.zdnet.com/innovation/ai-entry-level-jobs-impact-hiring/" target="_blank">AI isn’t killing entry-level jobs – it’s changing what employers want</a> <small>zdnet.com</small></li>
+<li><a href="https://www.cnbc.com/2026/12/03/global-economy-jobs-skills-gap.html" target="_blank">Global economy to add 89 million net new jobs by 2032 — but worker skills gap looms</a> <small>cnbc.com</small></li>
+</ul>
+</details>
+<ul>
+<li>AI is changing what employers want from entry-level hires rather than eliminating those jobs outright <a href="https://www.cnbc.com/2026/12/05/ai-job-market-hiring-workplace-changes.html" target="_blank">[1]</a> <a href="https://www.zdnet.com/innovation/ai-entry-level-jobs-impact-hiring/" target="_blank">[2]</a>, while AI-driven applications are distorting hiring for both job seekers and recruiters <a href="https://www.theguardian.com/technology/2026/dec/05/how-ai-is-distorting-job-market-jobseekers-recruitment-applications-unemployment-australia" target="_blank">[3]</a>.</li>
+<li>Zoho stopped training developers because it doesn’t think they will get jobs <a href="https://www.theregister.com/software/2026/12/03/zoho-stops-training-developers-because-it-doesnt-think-theyll-get-jobs/5314169" target="_blank">[4]</a>, and AI is automating engineering’s routine “grunt work” <a href="https://www.cnbc.com/2026/12/06/ai-engineering-jobs-career-work.html" target="_blank">[5]</a>.</li>
+<li>The global economy will add 89 million net new jobs by 2032, but a worker skills gap looms <a href="https://www.cnbc.com/2026/12/03/global-economy-jobs-skills-gap.html" target="_blank">[6]</a>.</li>
+</ul>
+<p><strong>Why it matters:</strong> The entry-level ladder is being rebuilt around different skills rather than removed, so new graduates and employers who don’t adapt training and hiring criteria will face the widest gaps.</p>
+<p><strong>Cited sources:</strong></p>
+<ul>
+<li>[1] <a href="https://www.cnbc.com/2026/12/05/ai-job-market-hiring-workplace-changes.html" target="_blank">AI is changing the labor market — even if it’s not killing jobs</a> <small>cnbc.com</small></li>
+<li>[2] <a href="https://www.zdnet.com/innovation/ai-entry-level-jobs-impact-hiring/" target="_blank">AI isn’t killing entry-level jobs – it’s changing what employers want</a> <small>zdnet.com</small></li>
+<li>[3] <a href="https://www.theguardian.com/technology/2026/dec/05/how-ai-is-distorting-job-market-jobseekers-recruitment-applications-unemployment-australia" target="_blank">‘They’re all trying to outsmart each other’: how AI is distorting the jobs market for seekers and recruiters alike</a> <small>theguardian.com</small></li>
+<li>[4] <a href="https://www.theregister.com/software/2026/12/03/zoho-stops-training-developers-because-it-doesnt-think-theyll-get-jobs/5314169" target="_blank">Zoho stops training developers because it doesn’t think they’ll get jobs</a> <small>theregister.com</small></li>
+<li>[5] <a href="https://www.cnbc.com/2026/12/06/ai-engineering-jobs-career-work.html" target="_blank">AI is changing engineering’s grunt work. Could that help solve its skills shortage?</a> <small>cnbc.com</small></li>
+<li>[6] <a href="https://www.cnbc.com/2026/12/03/global-economy-jobs-skills-gap.html" target="_blank">Global economy to add 89 million net new jobs by 2032 — but worker skills gap looms</a> <small>cnbc.com</small></li>
+</ul>
+<h3 id="openai-revenue-and-ipo-preparation"><a class="__permalink-h" href="#openai-revenue-and-ipo-preparation" aria-label="openai revenue and ipo preparation permalink">»</a>OpenAI Revenue and IPO Preparation</h3>
+<details>
+<summary><em>9 articles</em></summary>
+<ul>
+<li><a href="https://blog.character.ai/character-ai-announces-successful-completion-of-section-363-sales-auction/" target="_blank">Character.ai Announces Successful Completion of Section 363 Sales Auction</a> <small>blog.character.ai</small></li>
+<li><a href="https://techcrunch.com/2026/12/04/openais-annualized-revenue-reportedly-hovers-at-50b/" target="_blank">OpenAI’s annualized revenue reportedly hovers at $50B</a> <small>techcrunch.com</small></li>
+<li><a href="https://arstechnica.com/ai/2026/12/robo-soldier-startup-imploding-after-co-founder-firing-missed-payrolls/" target="_blank">Robo-soldier startup imploding after co-founder firing, missed payrolls</a> <small>arstechnica.com</small></li>
+<li><a href="https://www.cnbc.com/2026/12/04/openai-tells-employees-it-must-lean-into-the-pressures-of-being-public-company.html" target="_blank">OpenAI tells employees it must ‘lean into the pressures’ of being public company</a> <small>cnbc.com</small></li>
+<li><a href="https://www.theguardian.com/technology/2026/dec/04/openai-missing-revenue-targets-tech-sell-off" target="_blank">Fears over OpenAI missing revenue targets prompt tech sell-off</a> <small>theguardian.com</small></li>
+<li><a href="https://www.pymnts.com/news/artificial-intelligence/2026/openai-annualized-revenue-stalls-50-billion-dollars-before-potential-ipo/" target="_blank">OpenAI Annualized Revenue Stalls at $50 Billion Ahead of Potential IPO</a> <small>pymnts.com</small></li>
+<li><a href="https://twitter.com/ns123abc/status/2128911006709457268" target="_blank">OpenAI's CFO reveals "$3B ad run rate" was annualized off ONE DAY</a> <small>twitter.com</small></li>
+<li><a href="https://techcrunch.com/2026/12/04/openais-annualized-revenue-reportedly-hovers-at-50b/" target="_blank">OpenAI’s annualized revenue reportedly hovers at $50B</a> <small>techcrunch.com</small></li>
+<li><a href="https://arstechnica.com/tech-policy/2026/11/openai-says-apple-is-trying-to-crush-its-hardware-ambitions/" target="_blank">OpenAI says Apple is trying to crush its hardware ambitions</a> <small>arstechnica.com</small></li>
+</ul>
+</details>
+<ul>
+<li>OpenAI’s annualized revenue reportedly stalled at about $50B ahead of a potential IPO <a href="https://techcrunch.com/2026/12/04/openais-annualized-revenue-reportedly-hovers-at-50b/" target="_blank">[1]</a> <a href="https://www.pymnts.com/news/artificial-intelligence/2026/openai-annualized-revenue-stalls-50-billion-dollars-before-potential-ipo/" target="_blank">[2]</a></li>
+<li>OpenAI’s CFO revealed the “$3B ad run rate” was annualized off a single day of revenue <a href="https://twitter.com/ns123abc/status/2128911006709457268" target="_blank">[3]</a></li>
+<li>Fears that OpenAI will miss revenue targets prompted a tech sell-off <a href="https://www.theguardian.com/technology/2026/dec/04/openai-missing-revenue-targets-tech-sell-off" target="_blank">[4]</a>, while OpenAI told employees it must “lean into the pressures” of being a public company <a href="https://www.cnbc.com/2026/12/04/openai-tells-employees-it-must-lean-into-the-pressures-of-being-public-company.html" target="_blank">[5]</a></li>
+</ul>
+<p><strong>Why it matters:</strong> A flat revenue run rate and an ad figure extrapolated from one day undercut the growth story OpenAI needs for an IPO, and its results now move the wider tech market.</p>
+<p><strong>Cited sources:</strong></p>
+<ul>
+<li>[1] <a href="https://techcrunch.com/2026/12/04/openais-annualized-revenue-reportedly-hovers-at-50b/" target="_blank">OpenAI’s annualized revenue reportedly hovers at $50B</a> <small>techcrunch.com</small></li>
+<li>[2] <a href="https://www.pymnts.com/news/artificial-intelligence/2026/openai-annualized-revenue-stalls-50-billion-dollars-before-potential-ipo/" target="_blank">OpenAI Annualized Revenue Stalls at $50 Billion Ahead of Potential IPO</a> <small>pymnts.com</small></li>
+<li>[3] <a href="https://twitter.com/ns123abc/status/2128911006709457268" target="_blank">OpenAI’s CFO reveals “$3B ad run rate” was annualized off ONE DAY</a> <small>twitter.com</small></li>
+<li>[4] <a href="https://www.theguardian.com/technology/2026/dec/04/openai-missing-revenue-targets-tech-sell-off" target="_blank">Fears over OpenAI missing revenue targets prompt tech sell-off</a> <small>theguardian.com</small></li>
+<li>[5] <a href="https://www.cnbc.com/2026/12/04/openai-tells-employees-it-must-lean-into-the-pressures-of-being-public-company.html" target="_blank">OpenAI tells employees it must ‘lean into the pressures’ of being public company</a> <small>cnbc.com</small></li>
+</ul>
+<h3 id="ai-content-detection-and-slop"><a class="__permalink-h" href="#ai-content-detection-and-slop" aria-label="ai content detection and slop permalink">»</a>AI Content Detection and Slop</h3>
+<details>
+<summary><em>8 articles</em></summary>
+<ul>
+<li><a href="https://simonwillison.net/2026/Dec/5/lawrence-lessig/" target="_blank">Quoting Lawrence Lessig</a> <small>simonwillison.net</small></li>
+<li><a href="https://techcrunch.com/2026/12/06/pangram-ceo-says-we-should-not-pretend-its-ai-detector-is-infallible/" target="_blank">Pangram CEO says we should ‘not pretend’ its AI detector is ‘infallible’</a> <small>techcrunch.com</small></li>
+<li><a href="https://the-decoder.com/less-news-coverage-pushed-claude-users-to-seek-more-voting-guidance/" target="_blank">Less news coverage pushed Claude users to seek more voting guidance</a> <small>the-decoder.com</small></li>
+<li><a href="https://www.bbc.co.uk/news/articles/cwn70dlxn31vo?at_medium=RSS&#x26;at_campaign=rss" target="_blank">Why people see totally different social media comments</a> <small>bbc.co.uk</small></li>
+<li><a href="https://www.zdnet.com/innovation/gptzero-detector-linkedin-posts-ai-generated/" target="_blank">42% of LinkedIn posts are AI-generated, GPTZero tool claims – try it for yourself</a> <small>zdnet.com</small></li>
+<li><a href="https://techcrunch.com/2026/12/06/pangram-ceo-says-we-should-not-pretend-its-ai-detector-is-infallible/" target="_blank">Pangram CEO says we should ‘not pretend’ its AI detector is ‘infallible’</a> <small>techcrunch.com</small></li>
+<li><a href="https://the-decoder.com/pangrams-own-ceo-says-people-trust-the-ai-detector-more-than-they-should/" target="_blank">Pangram's own CEO says people trust the AI detector more than they should</a> <small>the-decoder.com</small></li>
+<li><a href="https://www.zdnet.com/innovation/gptzero-detector-linkedin-posts-ai-generated/" target="_blank">42% of LinkedIn posts are AI-generated, GPTZero tool claims – try it for yourself</a> <small>zdnet.com</small></li>
+</ul>
+</details>
+<ul>
+<li>GPTZero’s detection tool claims 42% of LinkedIn posts are AI-generated, and the company invites users to test the tool themselves <a href="https://www.zdnet.com/innovation/gptzero-detector-linkedin-posts-ai-generated/" target="_blank">[1]</a></li>
+<li>Pangram’s CEO says people should “not pretend” its AI detector is “infallible” and that users trust the tool more than they should <a href="https://techcrunch.com/2026/12/06/pangram-ceo-says-we-should-not-pretend-its-ai-detector-is-infallible/" target="_blank">[2]</a> <a href="https://the-decoder.com/pangrams-own-ceo-says-people-trust-the-ai-detector-more-than-they-should/" target="_blank">[3]</a></li>
+</ul>
+<p><strong>Why it matters:</strong> Detection vendors are publishing large prevalence figures while one of them admits its tool makes mistakes, so readers should treat claims like “42% AI-generated” as estimates rather than measured fact.</p>
+<p><strong>Cited sources:</strong></p>
+<ul>
+<li>[1] <a href="https://www.zdnet.com/innovation/gptzero-detector-linkedin-posts-ai-generated/" target="_blank">42% of LinkedIn posts are AI-generated, GPTZero tool claims – try it for yourself</a> <small>zdnet.com</small></li>
+<li>[2] <a href="https://techcrunch.com/2026/12/06/pangram-ceo-says-we-should-not-pretend-its-ai-detector-is-infallible/" target="_blank">Pangram CEO says we should ‘not pretend’ its AI detector is ‘infallible’</a> <small>techcrunch.com</small></li>
+<li>[3] <a href="https://the-decoder.com/pangrams-own-ceo-says-people-trust-the-ai-detector-more-than-they-should/" target="_blank">Pangram’s own CEO says people trust the AI detector more than they should</a> <small>the-decoder.com</small></li>
+</ul>
+<h3 id="frontier-models-research-and-capabilities"><a class="__permalink-h" href="#frontier-models-research-and-capabilities" aria-label="frontier models research and capabilities permalink">»</a>Frontier Models Research and Capabilities</h3>
+<details>
+<summary><em>7 articles</em></summary>
+<ul>
+<li><a href="https://simonwillison.net/2026/Nov/28/code-driven-ai-illustrations/" target="_blank">Code-driven AI illustrations are more useful than images from dedicated image models</a> <small>simonwillison.net</small></li>
+<li><a href="https://openai.com/index/the-demand-for-frontier-intelligence" target="_blank">The demand for frontier intelligence</a> <small>openai.com</small></li>
+<li><a href="https://www.lesswrong.com/posts/u28kGyDTnA8kGvpjW/frontier-models-fold-proteins-with-recall-not-reasoning" target="_blank">Frontier models fold proteins with recall, not reasoning</a> <small>lesswrong.com</small></li>
+<li><a href="https://the-decoder.com/ai-models-may-be-building-platos-vision-of-one-shared-factual-world/" target="_blank">AI models may be building Plato's vision of one shared factual world</a> <small>the-decoder.com</small></li>
+<li><a href="https://lastweekin.ai/p/last-week-in-ai-349-jensens-back" target="_blank">Last Week in AI #349 - Jensen’s Back, AI solves Maths, Market Swings</a> <small>lastweekin.ai</small></li>
+<li><a href="https://the-decoder.com/the-bitter-lesson-lesson-now-applies-to-the-software-that-runs-ai-agents/" target="_blank">The "Bitter Lesson" lesson now applies to the software that runs AI agents</a> <small>the-decoder.com</small></li>
+<li><a href="https://the-decoder.com/a-fake-mini-internet-built-for-under-20-can-train-ai-research-tools-that-outperform-systems-trained-on-the-live-web/" target="_blank">A fake mini-internet built for under $20 can train AI research tools that outperform systems trained on the live web</a> <small>the-decoder.com</small></li>
+</ul>
+</details>
+<ul>
+<li>Researchers built a fake mini-internet for under $20 and used it to train AI research tools that outperform systems trained on the live web <a href="https://the-decoder.com/a-fake-mini-internet-built-for-under-20-can-train-ai-research-tools-that-outperform-systems-trained-on-the-live-web/" target="_blank">[1]</a>, while a separate analysis found frontier models fold proteins through recall, not reasoning <a href="https://www.lesswrong.com/posts/u28kGyDTnA8kGvpjW/frontier-models-fold-proteins-with-recall-not-reasoning" target="_blank">[2]</a></li>
+<li>Code-driven AI illustrations proved more useful than images from dedicated image models <a href="https://simonwillison.net/2026/Nov/28/code-driven-ai-illustrations/" target="_blank">[3]</a>, and the “Bitter Lesson” now applies to the software that runs AI agents <a href="https://the-decoder.com/the-bitter-lesson-lesson-now-applies-to-the-software-that-runs-ai-agents/" target="_blank">[4]</a></li>
+<li>Demand for frontier intelligence keeps growing <a href="https://openai.com/index/the-demand-for-frontier-intelligence" target="_blank">[5]</a>, AI models may be converging on Plato’s vision of one shared factual world <a href="https://the-decoder.com/ai-models-may-be-building-platos-vision-of-one-shared-factual-world/" target="_blank">[6]</a>, and Last Week in AI #349 reports AI solving maths problems alongside Jensen Huang’s return and market swings <a href="https://lastweekin.ai/p/last-week-in-ai-349-jensens-back" target="_blank">[7]</a></li>
+</ul>
+<p><strong>Why it matters:</strong> Cheap synthetic training environments and general-purpose methods are improving capabilities, but the protein-folding finding shows that benchmark success can come from memorization, so readers should check whether a result reflects reasoning before relying on it.</p>
+<p><strong>Cited sources:</strong></p>
+<ul>
+<li>[1] <a href="https://the-decoder.com/a-fake-mini-internet-built-for-under-20-can-train-ai-research-tools-that-outperform-systems-trained-on-the-live-web/" target="_blank">A fake mini-internet built for under $20 can train AI research tools that outperform systems trained on the live web</a> <small>the-decoder.com</small></li>
+<li>[2] <a href="https://www.lesswrong.com/posts/u28kGyDTnA8kGvpjW/frontier-models-fold-proteins-with-recall-not-reasoning" target="_blank">Frontier models fold proteins with recall, not reasoning</a> <small>lesswrong.com</small></li>
+<li>[3] <a href="https://simonwillison.net/2026/Nov/28/code-driven-ai-illustrations/" target="_blank">Code-driven AI illustrations are more useful than images from dedicated image models</a> <small>simonwillison.net</small></li>
+<li>[4] <a href="https://the-decoder.com/the-bitter-lesson-lesson-now-applies-to-the-software-that-runs-ai-agents/" target="_blank">The “Bitter Lesson” lesson now applies to the software that runs AI agents</a> <small>the-decoder.com</small></li>
+<li>[5] <a href="https://openai.com/index/the-demand-for-frontier-intelligence" target="_blank">The demand for frontier intelligence</a> <small>openai.com</small></li>
+<li>[6] <a href="https://the-decoder.com/ai-models-may-be-building-platos-vision-of-one-shared-factual-world/" target="_blank">AI models may be building Plato’s vision of one shared factual world</a> <small>the-decoder.com</small></li>
+<li>[7] <a href="https://lastweekin.ai/p/last-week-in-ai-349-jensens-back" target="_blank">Last Week in AI #349 - Jensen’s Back, AI solves Maths, Market Swings</a> <small>lastweekin.ai</small></li>
+</ul>
+<h3 id="platforms-demonetize-ai-generated-music"><a class="__permalink-h" href="#platforms-demonetize-ai-generated-music" aria-label="platforms demonetize ai generated music permalink">»</a>Platforms Demonetize AI-Generated Music</h3>
+<details>
+<summary><em>6 articles</em></summary>
+<ul>
+<li><a href="https://techcrunch.com/2026/12/05/youtube-says-its-cutting-off-fully-ai-tracks-from-subscription-payouts/" target="_blank">YouTube says it’s cutting off ‘fully AI’ tracks from subscription payouts</a> <small>techcrunch.com</small></li>
+<li><a href="https://www.wired.com/story/tidal-is-building-a-safe-haven-from-ai-music-slop/" target="_blank">Tidal Is Building a Safe Haven From AI Music Slop</a> <small>wired.com</small></li>
+<li><a href="https://www.theverge.com/ai-artificial-intelligence/1051064/youtube-demonetizing-ai-music" target="_blank">YouTube is demonetizing AI music</a> <small>theverge.com</small></li>
+<li><a href="https://www.ft.com/content/b28b124c-f509-4c3e-80cf-2ae3af68b0f2?syn-25a6b1a6=1" target="_blank">YouTube to stop paying subscription royalties for AI-made music</a> <small>ft.com</small></li>
+<li><a href="https://www.hollywoodreporter.com/music/music-industry-news/youtube-to-add-voice-likeness-detection-tool-1236769616/" target="_blank">YouTube to Add Voice Likeness Detection to Combat AI Deepfakes for Recording Artists</a> <small>hollywoodreporter.com</small></li>
+<li><a href="https://techcrunch.com/2026/12/05/youtube-says-its-cutting-off-fully-ai-tracks-from-subscription-payouts/" target="_blank">YouTube says it’s cutting off ‘fully AI’ tracks from subscription payouts</a> <small>techcrunch.com</small></li>
+</ul>
+</details>
+<ul>
+<li>YouTube will stop paying subscription (Premium/Music) royalties for “fully AI” generated tracks <a href="https://techcrunch.com/2026/12/05/youtube-says-its-cutting-off-fully-ai-tracks-from-subscription-payouts/" target="_blank">[1]</a> <a href="https://www.theverge.com/ai-artificial-intelligence/1051064/youtube-demonetizing-ai-music" target="_blank">[2]</a> <a href="https://www.ft.com/content/b28b124c-f509-4c3e-80cf-2ae3af68b0f2?syn-25a6b1a6=1" target="_blank">[3]</a></li>
+<li>Tidal is building a safe haven from AI music slop, positioning itself as an alternative to platforms flooded with synthetic tracks <a href="https://www.wired.com/story/tidal-is-building-a-safe-haven-from-ai-music-slop/" target="_blank">[4]</a></li>
+<li>YouTube also plans to add voice likeness detection to help recording artists combat AI deepfakes of their voices <a href="https://www.hollywoodreporter.com/music/music-industry-news/youtube-to-add-voice-likeness-detection-tool-1236769616/" target="_blank">[5]</a></li>
+</ul>
+<p><strong>Why it matters:</strong> Major platforms are now cutting off the revenue that made mass-produced AI tracks profitable, which shifts the economics toward human artists and pressures rival services to take a clear stance on synthetic music.</p>
+<p><strong>Cited sources:</strong></p>
+<ul>
+<li>[1] <a href="https://techcrunch.com/2026/12/05/youtube-says-its-cutting-off-fully-ai-tracks-from-subscription-payouts/" target="_blank">YouTube says it’s cutting off ‘fully AI’ tracks from subscription payouts</a> <small>techcrunch.com</small></li>
+<li>[2] <a href="https://www.theverge.com/ai-artificial-intelligence/1051064/youtube-demonetizing-ai-music" target="_blank">YouTube is demonetizing AI music</a> <small>theverge.com</small></li>
+<li>[3] <a href="https://www.ft.com/content/b28b124c-f509-4c3e-80cf-2ae3af68b0f2?syn-25a6b1a6=1" target="_blank">YouTube to stop paying subscription royalties for AI-made music</a> <small>ft.com</small></li>
+<li>[4] <a href="https://www.wired.com/story/tidal-is-building-a-safe-haven-from-ai-music-slop/" target="_blank">Tidal Is Building a Safe Haven From AI Music Slop</a> <small>wired.com</small></li>
+<li>[5] <a href="https://www.hollywoodreporter.com/music/music-industry-news/youtube-to-add-voice-likeness-detection-tool-1236769616/" target="_blank">YouTube to Add Voice Likeness Detection to Combat AI Deepfakes for Recording Artists</a> <small>hollywoodreporter.com</small></li>
+</ul>  </article>  <div class="entry-footer">last modified 06, Dec, 2026</div><section class="newsletter astro-bfbmamsi" aria-labelledby="newsletter-label"> <p id="newsletter-label" class="newsletter__label astro-bfbmamsi">Liked this issue? Get the next one in your inbox.</p> <form class="newsletter__form embeddable-buttondown-form astro-bfbmamsi" action="https://buttondown.com/api/emails/embed-subscribe/danielcaldas" method="post" target="_blank"> <input type="hidden" name="embed" value="1" class="astro-bfbmamsi"> <label class="newsletter__sr astro-bfbmamsi" for="bd-email">Email address</label> <input class="newsletter__input astro-bfbmamsi" type="email" name="email" id="bd-email" inputmode="email" autocomplete="email" placeholder="you@example.com" required> <button class="newsletter__button astro-bfbmamsi" type="submit">subscribe</button> </form> <p class="newsletter__note astro-bfbmamsi">
+Double opt-in. Unsubscribe any time. Also available via <a href="/the-weekly-inference/rss.xml" class="astro-bfbmamsi">RSS</a>.
+</p> </section>  <nav class="pager" aria-label="Issues"> <a href="/the-weekly-inference/039-2026-11-28/" title="The Weekly Inference #039">← previous issue</a> <span></span> </nav>  </main> <footer class="site-foot"> <div class="site-foot__links"> <a href="/"> ~/ </a><a href="mailto:caldasjdaniel@gmail.com"> contact </a><a href="https://x.com/_danielcaldas" target="_blank" rel="noopener noreferrer"> x </a><a href="https://www.linkedin.com/in/daniel-caldas/" target="_blank" rel="noopener noreferrer"> linkedin </a><a href="https://github.com/danielcaldas/danielcaldas.github.io" target="_blank" rel="noopener noreferrer"> github </a><a href="/rss.xml"> rss </a><a href="/the-weekly-inference/rss.xml"> weekly inference rss </a> </div> <div class="site-foot__meta">2018—2026</div> </footer> </body></html>
